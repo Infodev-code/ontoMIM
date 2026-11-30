@@ -1,0 +1,10 @@
+# QC12a : Quels sont les codes ATC des principes actifs reliés à Wikidata ? (préparation de QC12b)
+# Faits interrogés : saisis
+PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?principeActif ?wikidata ?codeATC WHERE {
+  ?principeActif skos:exactMatch ?wikidata ; :codeATC ?codeATC .
+} ORDER BY ?principeActif ?codeATC

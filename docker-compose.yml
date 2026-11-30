@@ -1,0 +1,7 @@
+services:
+  ontomim-fuseki:
+    build: .
+    container_name: ontomim-sparql
+    ports:
+      - "3030:3030"
+    restart: unless-stopped

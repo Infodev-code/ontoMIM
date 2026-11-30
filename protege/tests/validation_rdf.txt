@@ -1,0 +1,3 @@
+RDF	C:\Users\hp\Desktop\Etudes\Ontologies\protege\ontomim.owl	RDF/XML	2459	0	0
+RDF	C:\Users\hp\Desktop\Etudes\Ontologies\protege\ontomim.ttl	Turtle	2459	0	0
+RDF	C:\Users\hp\Desktop\Etudes\Ontologies\protege\ontomim-inferences.ttl	Turtle	3112	0	0

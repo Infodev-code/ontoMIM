@@ -1,0 +1,11 @@
+# QC01 : Quels principes actifs contient le médicament Codoliprane ?
+# Faits interrogés : saisis
+PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?principeActif ?nomDCI WHERE {
+  :Codoliprane :contientPrincipeActif ?principeActif .
+  ?principeActif :nomDCI ?nomDCI .
+} ORDER BY ?nomDCI

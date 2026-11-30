@@ -1,0 +1,22 @@
+OntoMIM : ontologie des médicaments et des interactions médicamenteuses
+Projet du module Ontologies et Web sémantique, Master 2 SII
+MESSADENE Amayes, ZEROUR Sofiane (Groupe 1). Enseignante : Mme AIT YAKOUB. Rendu du 1er décembre 2026.
+
+Contenu du dossier (voir aussi l'annexe B du rapport)
+
+rapport/OntoMIM_Rapport_final.pdf      le rapport (démarche METHONTOLOGY en cinq étapes)
+protege/ontomim.owl                    l'ontologie (OWL 2, RDF/XML), construite dans Protégé : le livrable
+protege/ontomim.ttl                    la même ontologie en Turtle
+protege/ontomim-inferences.ttl         l'ontologie et les faits déduits par HermiT, servis par le point d'accès
+protege/requetes/                      les requêtes SPARQL des questions de compétence et leurs résultats
+protege/demarrer_endpoint.bat          lancement du point d'accès SPARQL (Apache Jena Fuseki 5.6, Java 17)
+protege/tests/                         journal des tests du chapitre 5 (sorties brutes)
+donnees/                               les données sources (classeurs Excel)
+sources/                               le thésaurus des interactions de l'ANSM (septembre 2023) et son index
+expose/                                les diapositives de l'exposé (PowerPoint et PDF)
+
+Utilisation rapide
+- Ouvrir protege/ontomim.owl dans Protégé 5.6, puis Reasoner > HermiT > Start reasoner.
+- Point d'accès SPARQL : http://127.0.0.1:3030/ontomim/sparql (guide d'utilisation : annexe A du rapport).
+
+OntoMIM est une démonstration académique, pas un outil clinique.

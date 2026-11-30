@@ -1,0 +1,22 @@
+# QC11 : Quels médicaments de même indication peuvent remplacer l'Advil dans la prescription A, et avec quel risque d'interaction avec le reste de la prescription ?
+# Faits interrogés : saisis
+PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?alternative (GROUP_CONCAT(DISTINCT ?nomPA; separator=" + ") AS ?principesActifs) (MIN(?rang) AS ?pireNiveau) WHERE {
+  :Advil :contientPrincipeActif ?paRemplace .
+  ?paRemplace :aPourIndication ?indication .
+  ?alternative a :Medicament ; :contientPrincipeActif ?principeActif .
+  ?principeActif :aPourIndication ?indication ; :nomDCI ?nomPA .
+  FILTER NOT EXISTS { :PrescriptionA :comporteMedicament ?alternative }
+  FILTER NOT EXISTS { ?alternative :contientPrincipeActif ?paRemplace }
+  OPTIONAL {
+    :PrescriptionA :comporteMedicament ?autre . FILTER(?autre != :Advil)
+    ?autre :contientPrincipeActif ?paAutre .
+    ?interaction :impliquePrincipeActif ?principeActif , ?paAutre ; a ?niveau .
+    VALUES (?niveau ?rangI) { (:InteractionContreIndiquee 1) (:InteractionDeconseillee 2) (:InteractionPrecautionEmploi 3) (:InteractionAPrendreEnCompte 4) }
+  }
+  BIND(COALESCE(?rangI, 5) AS ?rang)
+} GROUP BY ?alternative ORDER BY DESC(?pireNiveau) ?alternative

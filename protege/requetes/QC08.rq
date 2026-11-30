@@ -1,0 +1,13 @@
+# QC08 : Quels médicaments sont contre-indiqués compte tenu de l'état du patient, et pour quel état ?
+# Faits interrogés : déduits (règle R2)
+PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?prescription ?patient ?medicament ?etatClinique WHERE {
+  ?prescription :presenteContreIndication ?medicament ; :concernePatient ?patient .
+  ?medicament :contientPrincipeActif ?principeActif .
+  ?principeActif :estContreIndiqueEnCas ?etatClinique .
+  ?patient :aPourEtatClinique ?etatClinique .
+} ORDER BY ?prescription

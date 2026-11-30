@@ -1,0 +1,7 @@
+prescription	conflit	objet	gravite
+PrescriptionA	interaction	InteractionIbuprofeneWarfarine	association déconseillée
+PrescriptionB	contre-indication (état du patient)	Advil	ne pas prescrire
+PrescriptionC	allergie	ClamoxylGelule	ne pas prescrire
+PrescriptionD	doublon de principe actif	Paracetamol	risque de surdosage
+PrescriptionE	interaction	InteractionClarithromycineSimvastatine	contre-indication
+PrescriptionE	contre-indication (état du patient)	Glucophage	ne pas prescrire

@@ -1,0 +1,22 @@
+AXIOMES_DEDUITS_AJOUTES 659
+Could not find DatatypeHandler : org.openrdf.rio.datatypes.xmlschema 
+Could not find DatatypeHandler : org.openrdf.rio.datatypes.rdf 
+Could not find DatatypeHandler : org.openrdf.rio.datatypes.dbpedia 
+Could not find DatatypeHandler : org.openrdf.rio.datatypes.virtuosogeometry 
+Could not find DatatypeHandler : org.openrdf.rio.datatypes.geosparql 
+Could not find LanguageHandler : org.openrdf.rio.languages.RFC3066 
+TRIPLETS 3126
+REQUETE QC01 2 rÃ©sultat(s)
+REQUETE QC02 2 rÃ©sultat(s)
+REQUETE QC03 1 rÃ©sultat(s)
+REQUETE QC04 2 rÃ©sultat(s)
+REQUETE QC05 8 rÃ©sultat(s)
+REQUETE QC06 1 rÃ©sultat(s)
+REQUETE QC07 2 rÃ©sultat(s)
+REQUETE QC08 2 rÃ©sultat(s)
+REQUETE QC09 1 rÃ©sultat(s)
+REQUETE QC10 6 rÃ©sultat(s)
+REQUETE QC10b 1 rÃ©sultat(s)
+REQUETE QC11 5 rÃ©sultat(s)
+REQUETE QC12 32 rÃ©sultat(s)
+REQUETE QC12a 35 rÃ©sultat(s)

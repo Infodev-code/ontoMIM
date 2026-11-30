@@ -1,0 +1,39 @@
+METRIQUE Axiom	1625
+METRIQUE Logical axiom count	948
+METRIQUE Declaration axioms count	268
+METRIQUE Class count	65
+METRIQUE Object property count	26
+METRIQUE Data property count	12
+METRIQUE Individual count	162
+METRIQUE Annotation Property count	6
+METRIQUE DL expressivity	RRESTRCUCINTEOIQ(D)
+METRIQUE SubClassOf	77
+METRIQUE EquivalentClasses	8
+METRIQUE DisjointClasses	8
+METRIQUE DisjointUnion	2
+METRIQUE SubObjectPropertyOf	0
+METRIQUE InverseObjectProperties	11
+METRIQUE FunctionalObjectProperty	2
+METRIQUE SymmetricObjectProperty	1
+METRIQUE TransitiveObjectProperty	0
+METRIQUE ObjectPropertyDomain	15
+METRIQUE ObjectPropertyRange	15
+METRIQUE FunctionalDataProperty	11
+METRIQUE DataPropertyDomain	12
+METRIQUE DataPropertyRange	12
+METRIQUE ClassAssertion	191
+METRIQUE ObjectPropertyAssertion	270
+METRIQUE DataPropertyAssertion	307
+METRIQUE DifferentIndividuals	1
+METRIQUE SameIndividual	0
+METRIQUE AnnotationAssertion	409
+METRIQUE Rule	5
+METRIQUE GCI count	0
+METRIQUE Hidden GCI Count	8
+METRIQUE Max depth	4
+TEMPS chargement et coherence	434
+COHERENT oui
+TEMPS classification	33
+TEMPS types des individus	240
+TEMPS proprietes des individus	2046
+INSATISFIABLES 0

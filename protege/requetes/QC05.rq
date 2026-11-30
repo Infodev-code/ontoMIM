@@ -1,0 +1,15 @@
+# QC05 : Avec quels principes actifs la warfarine interagit-elle, avec quel niveau de gravité, quel mécanisme et quel risque ?
+# Faits interrogés : saisis
+PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?autrePrincipeActif ?niveau (GROUP_CONCAT(DISTINCT ?meca; separator=", ") AS ?mecanisme) ?risque WHERE {
+  ?interaction :impliquePrincipeActif :Warfarine , ?autrePrincipeActif .
+  FILTER(?autrePrincipeActif != :Warfarine)
+  ?interaction a ?niveau .
+  VALUES (?niveau ?rang) { (:InteractionContreIndiquee 1) (:InteractionDeconseillee 2) (:InteractionPrecautionEmploi 3) (:InteractionAPrendreEnCompte 4) }
+  OPTIONAL { ?interaction a ?m . VALUES ?m { :InteractionPharmacocinetique :InteractionPharmacodynamique } ?m rdfs:label ?meca }
+  OPTIONAL { ?interaction :aPourRisque ?r . ?r rdfs:label ?risque }
+} GROUP BY ?autrePrincipeActif ?niveau ?rang ?risque ORDER BY ?rang ?autrePrincipeActif

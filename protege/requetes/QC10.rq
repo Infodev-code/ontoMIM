@@ -1,0 +1,24 @@
+# QC10 : Quels sont tous les conflits de chaque prescription, classés par gravité ?
+# Faits interrogés : déduits (règles R1 à R4)
+PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?prescription ?conflit ?objet ?gravite WHERE {
+  {
+    ?prescription :presenteInteraction ?objet . ?objet a ?niveau .
+    VALUES (?niveau ?rang ?gravite) { (:InteractionContreIndiquee 1 "contre-indication") (:InteractionDeconseillee 2 "association déconseillée")
+                                      (:InteractionPrecautionEmploi 3 "précaution d'emploi") (:InteractionAPrendreEnCompte 4 "à prendre en compte") }
+    BIND("interaction" AS ?conflit)
+  } UNION {
+    ?prescription :presenteContreIndication ?objet .
+    BIND("contre-indication (état du patient)" AS ?conflit) BIND(1 AS ?rang) BIND("ne pas prescrire" AS ?gravite)
+  } UNION {
+    ?prescription :presenteAllergie ?objet .
+    BIND("allergie" AS ?conflit) BIND(1 AS ?rang) BIND("ne pas prescrire" AS ?gravite)
+  } UNION {
+    ?prescription :presenteDoublon ?objet .
+    BIND("doublon de principe actif" AS ?conflit) BIND(2 AS ?rang) BIND("risque de surdosage" AS ?gravite)
+  }
+} ORDER BY ?prescription ?rang

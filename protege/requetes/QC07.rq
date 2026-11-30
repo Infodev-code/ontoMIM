@@ -1,0 +1,12 @@
+# QC07 : La prescription D contient-elle deux médicaments ayant le même principe actif ?
+# Faits interrogés : déduits (règle R4)
+PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?principeActif ?medicament WHERE {
+  :PrescriptionD :presenteDoublon ?principeActif ;
+                 :comporteMedicament ?medicament .
+  ?medicament :contientPrincipeActif ?principeActif .
+} ORDER BY ?medicament

@@ -1,0 +1,216 @@
+ETAPE tbox	TBox (classes, propriétés, restrictions, définitions)	442	oui	0	0	0	0	0	325
+ETAPE abox	TBox + individus (sans les règles SWRL)	1620	oui	0	6	0	0	0	293
+ETAPE complete	Ontologie complète (avec les 5 règles SWRL)	1625	oui	0	6	6	5	60	2239
+REFERENCE	77
+No instantiation found for java.util.function.Supplier<org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration> arg0 
+DLQ PrescriptionAvecConflit	5	PrescriptionA, PrescriptionB, PrescriptionC, PrescriptionD, PrescriptionE
+No instantiation found for java.util.function.Supplier<org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration> arg0 
+DLQ Prescription and not PrescriptionAvecConflit	0	
+No instantiation found for java.util.function.Supplier<org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration> arg0 
+DLQ Prescription and presenteInteraction some InteractionContreIndiquee	1	PrescriptionE
+No instantiation found for java.util.function.Supplier<org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration> arg0 
+DLQ PrincipeActif and interagitAvec value Warfarine	7	AcideAcetylsalicylique, Amiodarone, Clarithromycine, Fluconazole, Ibuprofene, Paracetamol, Sertraline
+No instantiation found for java.util.function.Supplier<org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration> arg0 
+DLQ Medicament and contientPrincipeActif value Paracetamol	2	Codoliprane, Doliprane
+No instantiation found for java.util.function.Supplier<org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration> arg0 
+DLQ PersonneAgee	2	PatientA, PatientE
+NEGATIF N1	Un enfant de 10 ans déclaré adulte	PatientF Type Adulte	non	52
+JUSTIF N1	ontologie	Enfant EquivalentTo Patient and (age some integer[< 18])
+JUSTIF N1	ontologie	Patient DisjointUnionOf Adulte, Enfant, PersonneAgee
+JUSTIF N1	ajout	PatientF Type Adulte
+JUSTIF N1	ontologie	PatientF age "10"^^nonNegativeInteger
+NEGATIF N2	Un médicament rangé aussi parmi les principes actifs	Doliprane Type PrincipeActif	non	50
+JUSTIF N2	ontologie	DisjointClasses: EffetIndesirable, EtatClinique, FormeGalenique, Interaction, Medicament, Patient, Prescription, PrincipeActif
+JUSTIF N2	ontologie	codeCIS Domain Medicament
+JUSTIF N2	ajout	Doliprane Type PrincipeActif
+JUSTIF N2	ontologie	Doliprane codeCIS "60234100"
+NEGATIF N3	Une interaction affectée de deux niveaux de gravité	InteractionIbuprofeneWarfarine Type InteractionContreIndiquee	non	50
+JUSTIF N3	ontologie	Interaction DisjointUnionOf InteractionAPrendreEnCompte, InteractionContreIndiquee, InteractionDeconseillee, InteractionPrecautionEmploi
+JUSTIF N3	ajout	InteractionIbuprofeneWarfarine Type InteractionContreIndiquee
+JUSTIF N3	ontologie	InteractionIbuprofeneWarfarine Type InteractionDeconseillee
+NEGATIF N4	Une prescription rattachée à deux patients	PrescriptionA concernePatient PatientB	non	32
+JUSTIF N4	ontologie	Functional: concernePatient
+JUSTIF N4	ontologie	PrescriptionA concernePatient PatientA
+JUSTIF N4	ajout	PrescriptionA concernePatient PatientB
+JUSTIF N4	ontologie	AllDifferent(162 individus)
+NEGATIF N5	Une interaction impliquant trois principes actifs	InteractionIbuprofeneWarfarine impliquePrincipeActif Paracetamol	non	46
+JUSTIF N5	ontologie	Interaction SubClassOf impliquePrincipeActif exactly 2 PrincipeActif
+JUSTIF N5	ontologie	entreeThesaurus Domain Interaction
+JUSTIF N5	ontologie	interagitAvec Range PrincipeActif
+JUSTIF N5	ontologie	impliquePrincipeActif(?i, ?a), impliquePrincipeActif(?i, ?b), DifferentFrom (?a, ?b) -> interagitAvec(?a, ?b)
+JUSTIF N5	ontologie	InteractionIbuprofeneWarfarine entreeThesaurus "ANTICOAGULANTS ORAUX + ANTI-INFLAMMATOIRES NON STÉROÏDIENS"
+JUSTIF N5	ontologie	InteractionIbuprofeneWarfarine impliquePrincipeActif Ibuprofene
+JUSTIF N5	ajout	InteractionIbuprofeneWarfarine impliquePrincipeActif Paracetamol
+JUSTIF N5	ontologie	InteractionIbuprofeneWarfarine impliquePrincipeActif Warfarine
+JUSTIF N5	ontologie	AllDifferent(162 individus)
+NEGATIF N6	Un âge négatif (saisi à la place de l'âge de la patiente B)	PatientB age -30	non	50
+JUSTIF N6	ontologie	age Range: nonNegativeInteger
+JUSTIF N6	ajout	PatientB age -30
+EXPLIQUE E1	PatientA Type PersonneAgee	350
+JUSTIF E1	ontologie	PersonneAgee EquivalentTo Patient and (age some integer[>= 65])
+JUSTIF E1	ontologie	PatientA Type Patient
+JUSTIF E1	ontologie	PatientA age "72"^^nonNegativeInteger
+EXPLIQUE E2	PrescriptionA Type PrescriptionAvecInteraction	6030
+JUSTIF E2	ontologie	PrescriptionAvecInteraction EquivalentTo Prescription and (presenteInteraction some Interaction)
+JUSTIF E2	ontologie	datePrescription Domain Prescription
+JUSTIF E2	ontologie	entreeThesaurus Domain Interaction
+JUSTIF E2	ontologie	comporteMedicament(?p, ?m1), comporteMedicament(?p, ?m2), contientPrincipeActif(?m1, ?a), contientPrincipeActif(?m2, ?b), DifferentFrom (?a, ?b), impliquePrincipeActif(?i, ?a), impliquePrincipeActif(?i, ?b) -> presenteInteraction(?p, ?i)
+JUSTIF E2	ontologie	Advil contientPrincipeActif Ibuprofene
+JUSTIF E2	ontologie	Coumadine contientPrincipeActif Warfarine
+JUSTIF E2	ontologie	InteractionIbuprofeneWarfarine entreeThesaurus "ANTICOAGULANTS ORAUX + ANTI-INFLAMMATOIRES NON STÉROÏDIENS"
+JUSTIF E2	ontologie	InteractionIbuprofeneWarfarine impliquePrincipeActif Ibuprofene
+JUSTIF E2	ontologie	InteractionIbuprofeneWarfarine impliquePrincipeActif Warfarine
+JUSTIF E2	ontologie	PrescriptionA comporteMedicament Advil
+JUSTIF E2	ontologie	PrescriptionA comporteMedicament Coumadine
+JUSTIF E2	ontologie	PrescriptionA datePrescription "2026-11-20"^^date
+JUSTIF E2	ontologie	AllDifferent(162 individus)
+EXPLIQUE E3	PrescriptionD presenteDoublon Paracetamol	3659
+JUSTIF E3	ontologie	comporteMedicament(?p, ?m1), comporteMedicament(?p, ?m2), DifferentFrom (?m1, ?m2), contientPrincipeActif(?m1, ?a), contientPrincipeActif(?m2, ?a) -> presenteDoublon(?p, ?a)
+JUSTIF E3	ontologie	Codoliprane contientPrincipeActif Paracetamol
+JUSTIF E3	ontologie	Doliprane contientPrincipeActif Paracetamol
+JUSTIF E3	ontologie	PrescriptionD comporteMedicament Codoliprane
+JUSTIF E3	ontologie	PrescriptionD comporteMedicament Doliprane
+JUSTIF E3	ontologie	AllDifferent(162 individus)
+EXPLIQUE E4	PrescriptionB presenteContreIndication Advil	2297
+JUSTIF E4	ontologie	concernePatient(?p, ?pt), aPourEtatClinique(?pt, ?e), comporteMedicament(?p, ?m), contientPrincipeActif(?m, ?a), estContreIndiqueEnCas(?a, ?e) -> presenteContreIndication(?p, ?m)
+JUSTIF E4	ontologie	Advil contientPrincipeActif Ibuprofene
+JUSTIF E4	ontologie	Ibuprofene estContreIndiqueEnCas GrossesseAPartirDu6eMois
+JUSTIF E4	ontologie	PatientB aPourEtatClinique GrossesseAPartirDu6eMois
+JUSTIF E4	ontologie	PrescriptionB comporteMedicament Advil
+JUSTIF E4	ontologie	PrescriptionB concernePatient PatientB
+MUTATION M1	R1 sans differentFrom(?a, ?b)	oui	17	0
+ENTROP M1	PrescriptionAvecConflit(PrescriptionF)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionAcideAcetylsalicyliqueWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionAmiodaroneWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionClarithromycineWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionDiclofenacIbuprofene)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionFluconazoleWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionIbuprofeneLithium)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionParacetamolWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionA, InteractionSertralineWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionB, InteractionDiclofenacIbuprofene)
+ENTROP M1	presenteInteraction(PrescriptionB, InteractionIbuprofeneLithium)
+ENTROP M1	presenteInteraction(PrescriptionB, InteractionIbuprofeneWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionC, InteractionAmoxicillineMethotrexate)
+ENTROP M1	presenteInteraction(PrescriptionD, InteractionParacetamolWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionE, InteractionClarithromycineDomperidone)
+ENTROP M1	presenteInteraction(PrescriptionE, InteractionClarithromycineWarfarine)
+ENTROP M1	presenteInteraction(PrescriptionF, InteractionAmoxicillineMethotrexate)
+MUTATION M2	R4 sans differentFrom(?m1, ?m2)	oui	10	0
+ENTROP M2	PrescriptionAvecConflit(PrescriptionF)
+ENTROP M2	presenteDoublon(PrescriptionA, Ibuprofene)
+ENTROP M2	presenteDoublon(PrescriptionA, Warfarine)
+ENTROP M2	presenteDoublon(PrescriptionB, Ibuprofene)
+ENTROP M2	presenteDoublon(PrescriptionC, Amoxicilline)
+ENTROP M2	presenteDoublon(PrescriptionD, Codeine)
+ENTROP M2	presenteDoublon(PrescriptionE, Clarithromycine)
+ENTROP M2	presenteDoublon(PrescriptionE, Metformine)
+ENTROP M2	presenteDoublon(PrescriptionE, Simvastatine)
+ENTROP M2	presenteDoublon(PrescriptionF, Amoxicilline)
+MUTATION M3	R5 sans differentFrom(?a, ?b)	oui	28	0
+ENTROP M3	interagitAvec(AcideAcetylsalicylique, AcideAcetylsalicylique)
+ENTROP M3	interagitAvec(Amiodarone, Amiodarone)
+ENTROP M3	interagitAvec(Amoxicilline, Amoxicilline)
+ENTROP M3	interagitAvec(Bisoprolol, Bisoprolol)
+ENTROP M3	interagitAvec(Citalopram, Citalopram)
+ENTROP M3	interagitAvec(Clarithromycine, Clarithromycine)
+ENTROP M3	interagitAvec(Clopidogrel, Clopidogrel)
+ENTROP M3	interagitAvec(Diazepam, Diazepam)
+ENTROP M3	interagitAvec(Diclofenac, Diclofenac)
+ENTROP M3	interagitAvec(Digoxine, Digoxine)
+ENTROP M3	interagitAvec(Domperidone, Domperidone)
+ENTROP M3	interagitAvec(Fluconazole, Fluconazole)
+ENTROP M3	interagitAvec(Furosemide, Furosemide)
+ENTROP M3	interagitAvec(Haloperidol, Haloperidol)
+ENTROP M3	interagitAvec(Heparine, Heparine)
+ENTROP M3	interagitAvec(Ibuprofene, Ibuprofene)
+ENTROP M3	interagitAvec(Lithium, Lithium)
+ENTROP M3	interagitAvec(Methotrexate, Methotrexate)
+ENTROP M3	interagitAvec(Morphine, Morphine)
+ENTROP M3	interagitAvec(Paracetamol, Paracetamol)
+ENTROP M3	interagitAvec(Ramipril, Ramipril)
+ENTROP M3	interagitAvec(Sertraline, Sertraline)
+ENTROP M3	interagitAvec(Sildenafil, Sildenafil)
+ENTROP M3	interagitAvec(Simvastatine, Simvastatine)
+ENTROP M3	interagitAvec(Spironolactone, Spironolactone)
+ENTROP M3	interagitAvec(Tramadol, Tramadol)
+ENTROP M3	interagitAvec(Trinitrine, Trinitrine)
+ENTROP M3	interagitAvec(Warfarine, Warfarine)
+MUTATION M4	Suppression de l'axiome AllDifferent (hypothèse du nom unique)	oui	0	0
+MUTATION V1	Ajout de Novatrex (méthotrexate) à la prescription F	oui	2	0
+ENTROP V1	PrescriptionAvecConflit(PrescriptionF)
+ENTROP V1	presenteInteraction(PrescriptionF, InteractionAmoxicillineMethotrexate)
+MUTATION V2	Ajout de l'interaction tramadol + warfarine (thésaurus ANSM, p. 22)	oui	2	0
+ENTROP V2	interagitAvec(Tramadol, Warfarine)
+ENTROP V2	interagitAvec(Warfarine, Tramadol)
+FICHIER V2	C:\Users\hp\Desktop\Etudes\Ontologies\protege\tests\ontomim-evolution-V2.owl
+PROFIL OWL2DL	non	6	{UseOfDefinedDatatypeInLiteral=6}
+VIOLATION	Use of defined datatype in datatype restriction "2026-11-23"^^xsd:date [DataPropertyAssertion(<http://www.semanticweb.org/ontomim#datePrescription> <http://www.semanticweb.org/ontomim#PrescriptionD> "2026-11-23"^^xsd:date) in OntologyID(OntologyIRI(<http://www.semanticweb.org/ontomim>) VersionIRI(<http://www.semanticweb.org/ontomim/1.0>))]
+VIOLATION	Use of defined datatype in datatype restriction "2026-11-22"^^xsd:date [DataPropertyAssertion(<http://www.semanticweb.org/ontomim#datePrescription> <http://www.semanticweb.org/ontomim#PrescriptionC> "2026-11-22"^^xsd:date) in OntologyID(OntologyIRI(<http://www.semanticweb.org/ontomim>) VersionIRI(<http://www.semanticweb.org/ontomim/1.0>))]
+VIOLATION	Use of defined datatype in datatype restriction "2026-11-25"^^xsd:date [DataPropertyAssertion(<http://www.semanticweb.org/ontomim#datePrescription> <http://www.semanticweb.org/ontomim#PrescriptionF> "2026-11-25"^^xsd:date) in OntologyID(OntologyIRI(<http://www.semanticweb.org/ontomim>) VersionIRI(<http://www.semanticweb.org/ontomim/1.0>))]
+P08 terme sans libelle	aPourPrescription
+P08 terme sans commentaire	aPourPrescription
+P08 terme sans libelle	contreIndique
+P08 terme sans commentaire	contreIndique
+P08 terme sans libelle	estContenuDans
+P08 terme sans commentaire	estContenuDans
+P08 terme sans libelle	estEtatDe
+P08 terme sans commentaire	estEtatDe
+P08 terme sans libelle	estFormeDe
+P08 terme sans commentaire	estFormeDe
+P08 terme sans libelle	estImpliqueDans
+P08 terme sans commentaire	estImpliqueDans
+P08 terme sans libelle	estPresenteDans
+P08 terme sans commentaire	estPresenteDans
+P08 terme sans libelle	estRisqueDe
+P08 terme sans commentaire	estRisqueDe
+P08 terme sans libelle	estTraitePar
+P08 terme sans commentaire	estTraitePar
+P08 terme sans libelle	figureDans
+P08 terme sans commentaire	figureDans
+P08 terme sans libelle	provoqueAllergieChez
+P08 terme sans commentaire	provoqueAllergieChez
+PIEGE P08 termes	103	11	11
+P08 individu sans libelle	PatientA
+P08 individu sans libelle	PrescriptionA
+PIEGE P08 individus	162	2
+PIEGE P04	0
+P11 propriete sans domaine	aPourPrescription
+P11 propriete sans co-domaine	aPourPrescription
+P11 propriete sans domaine	contreIndique
+P11 propriete sans co-domaine	contreIndique
+P11 propriete sans domaine	estContenuDans
+P11 propriete sans co-domaine	estContenuDans
+P11 propriete sans domaine	estEtatDe
+P11 propriete sans co-domaine	estEtatDe
+P11 propriete sans domaine	estFormeDe
+P11 propriete sans co-domaine	estFormeDe
+P11 propriete sans domaine	estImpliqueDans
+P11 propriete sans co-domaine	estImpliqueDans
+P11 propriete sans domaine	estPresenteDans
+P11 propriete sans co-domaine	estPresenteDans
+P11 propriete sans domaine	estRisqueDe
+P11 propriete sans co-domaine	estRisqueDe
+P11 propriete sans domaine	estTraitePar
+P11 propriete sans co-domaine	estTraitePar
+P11 propriete sans domaine	figureDans
+P11 propriete sans co-domaine	figureDans
+P13 propriete sans inverse	presenteAllergie
+P13 propriete sans inverse	presenteContreIndication
+P13 propriete sans inverse	presenteDoublon
+P11 propriete sans domaine	provoqueAllergieChez
+P11 propriete sans co-domaine	provoqueAllergieChez
+PIEGE P11	11	11
+PIEGE P13	3
+PIEGE P19	0
+PIEGE P10	10
+PIEGE P22	0
+PIEGE P24	0
+PIEGE P32	0
+PIEGE P30	0
+PIEGE P38	http://www.semanticweb.org/ontomim
+ANNOTATION_ONTOLOGIE	comment	"Ontologie des médicaments et des interactions médicamenteuses : aide à la vérification d'une prescription. Projet M2 SII, MESSADENE Amayes et ZEROUR Sofiane."
+ANNOTATION_ONTOLOGIE	label	"OntoMIM"
+ANNOTATION_ONTOLOGIE	versionInfo	"1.0"^^xsd:decimal
+PIEGE P41	non
+PIEGE P39	http://www.semanticweb.org/hp/ontologies/2026/10/untitled-ontology-3/

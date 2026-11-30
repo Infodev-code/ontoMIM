@@ -1,0 +1,8 @@
+autrePrincipeActif	niveau	mecanisme	risque
+AcideAcetylsalicylique	InteractionContreIndiquee	Interaction pharmacodynamique	risque hémorragique
+Ibuprofene	InteractionDeconseillee	Interaction pharmacodynamique	risque hémorragique
+Amiodarone	InteractionPrecautionEmploi		risque hémorragique
+Clarithromycine	InteractionPrecautionEmploi		risque hémorragique
+Fluconazole	InteractionPrecautionEmploi		risque hémorragique
+Paracetamol	InteractionPrecautionEmploi		risque hémorragique
+Sertraline	InteractionAPrendreEnCompte	Interaction pharmacodynamique	risque hémorragique

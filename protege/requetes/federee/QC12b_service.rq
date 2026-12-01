@@ -1,6 +1,6 @@
 # QC12b : Les codes ATC d'OntoMIM sont-ils ceux de Wikidata ? (interrogation de Wikidata)
 # Requête fédérée (SERVICE) : à exécuter sur le point d'accès Fuseki d'OntoMIM (35 lignes = 35 codes ATC identiques).
-PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX : <https://w3id.org/ontomim#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

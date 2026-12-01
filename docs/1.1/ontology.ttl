@@ -1,0 +1,3183 @@
+@prefix : <https://w3id.org/ontomim#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://w3id.org/ontomim#> .
+
+<https://w3id.org/ontomim> rdf:type owl:Ontology ;
+                            owl:versionIRI <https://w3id.org/ontomim/1.1> ;
+                            <http://purl.org/dc/terms/abstract> "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata (skos:exactMatch). Academic demonstration: not intended for clinical decision-making."@en ,
+                                                                "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique."@fr ;
+                            <http://purl.org/dc/terms/bibliographicCitation> "MESSADENE A., ZEROUR S. OntoMIM : ontologie des médicaments et des interactions médicamenteuses, version 1.1. Projet de Master 2 SII, 2026. https://w3id.org/ontomim" ;
+                            <http://purl.org/dc/terms/created> "2026-11-28" ;
+                            <http://purl.org/dc/terms/creator> "Amayes MESSADENE" ,
+                                                               "Sofiane ZEROUR" ;
+                            <http://purl.org/dc/terms/description> "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication. Les classes, propriétés, individus, restrictions et règles sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."@fr ;
+                            <http://purl.org/dc/terms/issued> "2026-12-01" ;
+                            <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                            <http://purl.org/dc/terms/modified> "2026-12-01" ;
+                            <http://purl.org/dc/terms/source> <https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1> ,
+                                                              <https://base-donnees-publique.medicaments.gouv.fr/> ,
+                                                              <https://www.wikidata.org/> ;
+                            <http://purl.org/dc/terms/title> "OntoMIM : ontologie des médicaments et des interactions médicamenteuses"@fr ,
+                                                             "OntoMIM: an ontology of drugs and drug-drug interactions"@en ;
+                            <http://purl.org/vocab/vann/preferredNamespacePrefix> "ontomim" ;
+                            <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ontomim#" ;
+                            rdfs:comment "Ontologie d'application qui aide un médecin ou un pharmacien à vérifier une prescription : interactions médicamenteuses, contre-indications, allergies et doublons de principe actif. Démonstration académique : elle ne doit pas servir à une décision clinique."@fr ;
+                            rdfs:label "OntoMIM" ;
+                            rdfs:seeAlso <https://github.com/sofiane-eng/ontoMIM> ;
+                            owl:versionInfo "1.1" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#exactMatch
+<http://www.w3.org/2004/02/skos/core#exactMatch> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.w3.org/2002/07/owl#differentFrom
+owl:differentFrom rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ontomim#aPourEtatClinique
+:aPourEtatClinique rdf:type owl:ObjectProperty ;
+                   owl:inverseOf :estEtatDe ;
+                   rdfs:domain :Patient ;
+                   rdfs:range :EtatClinique ;
+                   rdfs:comment "Relie un patient à ses pathologies, états physiologiques et antécédents."@fr ;
+                   rdfs:label "a pour état clinique"@fr .
+
+
+###  https://w3id.org/ontomim#aPourFormeGalenique
+:aPourFormeGalenique rdf:type owl:ObjectProperty ;
+                     owl:inverseOf :estFormeDe ;
+                     rdf:type owl:FunctionalProperty ;
+                     rdfs:domain :Medicament ;
+                     rdfs:range :FormeGalenique ;
+                     rdfs:comment "Relie un médicament à sa forme galénique."@fr ;
+                     rdfs:label "a pour forme galénique"@fr .
+
+
+###  https://w3id.org/ontomim#aPourIndication
+:aPourIndication rdf:type owl:ObjectProperty ;
+                 owl:inverseOf :estTraitePar ;
+                 rdfs:domain :PrincipeActif ;
+                 rdfs:range :Pathologie ;
+                 rdfs:comment "Relie un principe actif aux pathologies qu'il sert à traiter."@fr ;
+                 rdfs:label "a pour indication"@fr .
+
+
+###  https://w3id.org/ontomim#aPourPrescription
+:aPourPrescription rdf:type owl:ObjectProperty ;
+                   owl:inverseOf :concernePatient .
+
+
+###  https://w3id.org/ontomim#aPourRisque
+:aPourRisque rdf:type owl:ObjectProperty ;
+             owl:inverseOf :estRisqueDe ;
+             rdfs:domain :Interaction ;
+             rdfs:range :EffetIndesirable ;
+             rdfs:comment "Relie une interaction au risque principal qu'elle fait courir au patient."@fr ;
+             rdfs:label "a pour risque"@fr .
+
+
+###  https://w3id.org/ontomim#comporteMedicament
+:comporteMedicament rdf:type owl:ObjectProperty ;
+                    owl:inverseOf :figureDans ;
+                    rdfs:domain :Prescription ;
+                    rdfs:range :Medicament ;
+                    rdfs:comment "Relie une prescription aux médicaments qu'elle contient (au moins un)."@fr ;
+                    rdfs:label "comporte le médicament"@fr .
+
+
+###  https://w3id.org/ontomim#concernePatient
+:concernePatient rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Prescription ;
+                 rdfs:range :Patient ;
+                 rdfs:comment "Relie une prescription au patient à qui elle est destinée."@fr ;
+                 rdfs:label "concerne le patient"@fr .
+
+
+###  https://w3id.org/ontomim#contientPrincipeActif
+:contientPrincipeActif rdf:type owl:ObjectProperty ;
+                       owl:inverseOf :estContenuDans ;
+                       rdfs:domain :Medicament ;
+                       rdfs:range :PrincipeActif ;
+                       rdfs:comment "Relie un médicament au(x) principe(s) actif(s) qu'il contient (au moins un)."@fr ;
+                       rdfs:label "contient le principe actif"@fr .
+
+
+###  https://w3id.org/ontomim#contreIndique
+:contreIndique rdf:type owl:ObjectProperty ;
+               owl:inverseOf :estContreIndiqueEnCas .
+
+
+###  https://w3id.org/ontomim#estAllergiqueA
+:estAllergiqueA rdf:type owl:ObjectProperty ;
+                owl:inverseOf :provoqueAllergieChez ;
+                rdfs:domain :Patient ;
+                rdfs:range :PrincipeActif ;
+                rdfs:comment "Relie un patient aux principes actifs auxquels il est allergique."@fr ;
+                rdfs:label "est allergique à"@fr .
+
+
+###  https://w3id.org/ontomim#estContenuDans
+:estContenuDans rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ontomim#estContreIndiqueEnCas
+:estContreIndiqueEnCas rdf:type owl:ObjectProperty ;
+                       rdfs:domain :PrincipeActif ;
+                       rdfs:range :EtatClinique ;
+                       rdfs:comment "Relie un principe actif aux états cliniques dans lesquels il ne doit pas être utilisé."@fr ;
+                       rdfs:label "est contre-indiqué en cas de"@fr .
+
+
+###  https://w3id.org/ontomim#estEtatDe
+:estEtatDe rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ontomim#estFormeDe
+:estFormeDe rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ontomim#estImpliqueDans
+:estImpliqueDans rdf:type owl:ObjectProperty ;
+                 owl:inverseOf :impliquePrincipeActif .
+
+
+###  https://w3id.org/ontomim#estPresenteDans
+:estPresenteDans rdf:type owl:ObjectProperty ;
+                 owl:inverseOf :presenteInteraction .
+
+
+###  https://w3id.org/ontomim#estRisqueDe
+:estRisqueDe rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ontomim#estTraitePar
+:estTraitePar rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ontomim#figureDans
+:figureDans rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ontomim#impliquePrincipeActif
+:impliquePrincipeActif rdf:type owl:ObjectProperty ;
+                       rdfs:domain :Interaction ;
+                       rdfs:range :PrincipeActif ;
+                       rdfs:comment "Relie une interaction aux deux principes actifs qu'elle associe (exactement deux)."@fr ;
+                       rdfs:label "implique le principe actif"@fr .
+
+
+###  https://w3id.org/ontomim#interagitAvec
+:interagitAvec rdf:type owl:ObjectProperty ,
+                        owl:SymmetricProperty ;
+               rdfs:domain :PrincipeActif ;
+               rdfs:range :PrincipeActif ;
+               rdfs:comment "Relie deux principes actifs impliqués dans une même interaction. Déduite par règle SWRL."@fr ;
+               rdfs:label "interagit avec"@fr .
+
+
+###  https://w3id.org/ontomim#presenteAllergie
+:presenteAllergie rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Prescription ;
+                  rdfs:range :Medicament ;
+                  rdfs:comment "Relie une prescription aux médicaments auxquels son patient est allergique. Déduite par règle SWRL."@fr ;
+                  rdfs:label "présente une allergie avec"@fr .
+
+
+###  https://w3id.org/ontomim#presenteContreIndication
+:presenteContreIndication rdf:type owl:ObjectProperty ;
+                          rdfs:domain :Prescription ;
+                          rdfs:range :Medicament ;
+                          rdfs:comment "Relie une prescription aux médicaments contre-indiqués chez son patient. Déduite par règle SWRL."@fr ;
+                          rdfs:label "présente une contre-indication avec"@fr .
+
+
+###  https://w3id.org/ontomim#presenteDoublon
+:presenteDoublon rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Prescription ;
+                 rdfs:range :PrincipeActif ;
+                 rdfs:comment "Relie une prescription au principe actif apporté par deux de ses médicaments. Déduite par règle SWRL."@fr ;
+                 rdfs:label "présente un doublon de"@fr .
+
+
+###  https://w3id.org/ontomim#presenteInteraction
+:presenteInteraction rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Prescription ;
+                     rdfs:range :Interaction ;
+                     rdfs:comment "Relie une prescription aux interactions entre ses médicaments. Déduite par règle SWRL."@fr ;
+                     rdfs:label "présente l'interaction"@fr .
+
+
+###  https://w3id.org/ontomim#provoqueAllergieChez
+:provoqueAllergieChez rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://w3id.org/ontomim#age
+:age rdf:type owl:DatatypeProperty ,
+              owl:FunctionalProperty ;
+     rdfs:domain :Patient ;
+     rdfs:range xsd:nonNegativeInteger ;
+     rdfs:comment "Âge du patient ; il détermine sa tranche d'âge (Enfant, Adulte, PersonneAgee)."@fr ;
+     rdfs:label "âge"@fr .
+
+
+###  https://w3id.org/ontomim#codeATC
+:codeATC rdf:type owl:DatatypeProperty ;
+         rdfs:domain :PrincipeActif ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Code de la classification ATC de l'OMS. Un principe actif peut en avoir plusieurs."@fr ;
+         rdfs:label "code ATC"@fr .
+
+
+###  https://w3id.org/ontomim#codeCIS
+:codeCIS rdf:type owl:DatatypeProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :Medicament ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Identifiant de la spécialité dans la base de données publique des médicaments."@fr ;
+         rdfs:label "code CIS"@fr .
+
+
+###  https://w3id.org/ontomim#conditionNiveau
+:conditionNiveau rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Interaction ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Précise dans quel cas le niveau retenu s'applique."@fr ;
+                 rdfs:label "condition du niveau"@fr .
+
+
+###  https://w3id.org/ontomim#conduiteATenir
+:conduiteATenir rdf:type owl:DatatypeProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :Interaction ;
+                rdfs:range xsd:string ;
+                rdfs:comment "Recommandation de l'ANSM au prescripteur."@fr ;
+                rdfs:label "conduite à tenir"@fr .
+
+
+###  https://w3id.org/ontomim#datePrescription
+:datePrescription rdf:type owl:DatatypeProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain :Prescription ;
+                  rdfs:range xsd:date ;
+                  rdfs:comment "Date à laquelle la prescription est rédigée."@fr ;
+                  rdfs:label "date de prescription"@fr .
+
+
+###  https://w3id.org/ontomim#dosage
+:dosage rdf:type owl:DatatypeProperty ,
+                 owl:FunctionalProperty ;
+        rdfs:domain :Medicament ;
+        rdfs:range xsd:string ;
+        rdfs:comment "Quantité de principe(s) actif(s) par unité de prise. Pour une association, les dosages sont séparés par « / »."@fr ;
+        rdfs:label "dosage"@fr .
+
+
+###  https://w3id.org/ontomim#effet
+:effet rdf:type owl:DatatypeProperty ,
+                owl:FunctionalProperty ;
+       rdfs:domain :Interaction ;
+       rdfs:range xsd:string ;
+       rdfs:comment "Description de l'effet de l'interaction selon le thésaurus."@fr ;
+       rdfs:label "effet"@fr .
+
+
+###  https://w3id.org/ontomim#entreeThesaurus
+:entreeThesaurus rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Interaction ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Entrée du thésaurus de l'ANSM qui décrit l'interaction."@fr ;
+                 rdfs:label "entrée du thésaurus"@fr .
+
+
+###  https://w3id.org/ontomim#nomCommercial
+:nomCommercial rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :Medicament ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Nom complet sous lequel le médicament est autorisé et vendu."@fr ;
+               rdfs:label "nom commercial"@fr .
+
+
+###  https://w3id.org/ontomim#nomDCI
+:nomDCI rdf:type owl:DatatypeProperty ,
+                 owl:FunctionalProperty ;
+        rdfs:domain :PrincipeActif ;
+        rdfs:range xsd:string ;
+        rdfs:comment "Nom international du principe actif."@fr ;
+        rdfs:label "nom DCI"@fr .
+
+
+###  https://w3id.org/ontomim#pageThesaurus
+:pageThesaurus rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :Interaction ;
+               rdfs:range xsd:positiveInteger ;
+               rdfs:comment "Page du PDF du thésaurus (septembre 2023) où figure l'entrée."@fr ;
+               rdfs:label "page du thésaurus"@fr .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://w3id.org/ontomim#Adulte
+:Adulte rdf:type owl:Class ;
+        owl:equivalentClass [ owl:intersectionOf ( :Patient
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :age ;
+                                                     owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                          owl:onDatatype xsd:integer ;
+                                                                          owl:withRestrictions ( [ xsd:minInclusive 18
+                                                                                                 ]
+                                                                                                 [ xsd:maxInclusive 64
+                                                                                                 ]
+                                                                                               )
+                                                                        ]
+                                                   ]
+                                                 ) ;
+                              rdf:type owl:Class
+                            ] ;
+        rdfs:subClassOf :Patient ;
+        rdfs:comment "Patient de 18 à 64 ans. Classe définie par l'âge."@fr ;
+        rdfs:label "Adulte"@fr .
+
+
+###  https://w3id.org/ontomim#AnalgesiqueNonOpioide
+:AnalgesiqueNonOpioide rdf:type owl:Class ;
+                       rdfs:subClassOf :SystemeNerveux ;
+                       rdfs:comment "Antalgique et antipyrétique sans action sur les récepteurs opioïdes. Code ATC : N02B."@fr ;
+                       rdfs:label "Analgésique non opioïde"@fr .
+
+
+###  https://w3id.org/ontomim#AnalgesiqueOpioide
+:AnalgesiqueOpioide rdf:type owl:Class ;
+                    rdfs:subClassOf :SystemeNerveux ;
+                    rdfs:comment "Antalgique qui agit sur les récepteurs opioïdes, avec un risque de sédation et de dépression respiratoire. Code ATC : N02A."@fr ;
+                    rdfs:label "Analgésique opioïde"@fr .
+
+
+###  https://w3id.org/ontomim#Antecedent
+:Antecedent rdf:type owl:Class ;
+            rdfs:subClassOf :EtatClinique ;
+            rdfs:comment "Événement de santé passé qui reste un facteur de risque, comme un ulcère gastro-duodénal."@fr ;
+            rdfs:label "Antécédent"@fr .
+
+
+###  https://w3id.org/ontomim#AntiInfectieuxGeneral
+:AntiInfectieuxGeneral rdf:type owl:Class ;
+                       rdfs:subClassOf :PrincipeActif ;
+                       rdfs:comment "Groupe J de la classification ATC : antibiotiques et antifongiques administrés par voie générale. Code ATC : J."@fr ;
+                       rdfs:label "Anti-infectieux généraux à usage systémique"@fr .
+
+
+###  https://w3id.org/ontomim#AntiInflammatoireNonSteroidien
+:AntiInflammatoireNonSteroidien rdf:type owl:Class ;
+                                rdfs:subClassOf :MuscleEtSquelette ;
+                                rdfs:comment "Principe actif contre la douleur, la fièvre et l'inflammation, avec un risque digestif et hémorragique. Code ATC : M01A."@fr ;
+                                rdfs:label "Anti-inflammatoire non stéroïdien"@fr .
+
+
+###  https://w3id.org/ontomim#AntiagregantPlaquettaire
+:AntiagregantPlaquettaire rdf:type owl:Class ;
+                          rdfs:subClassOf :SangEtOrganesHematopoietiques ;
+                          rdfs:comment "Principe actif qui empêche les plaquettes de s'agréger, pour prévenir les caillots dans les artères. Code ATC : B01AC."@fr ;
+                          rdfs:label "Antiagrégant plaquettaire"@fr .
+
+
+###  https://w3id.org/ontomim#Antiarythmique
+:Antiarythmique rdf:type owl:Class ;
+                rdfs:subClassOf :SystemeCardiovasculaire ;
+                rdfs:comment "Principe actif qui régularise le rythme cardiaque. Code ATC : C01B."@fr ;
+                rdfs:label "Antiarythmique"@fr .
+
+
+###  https://w3id.org/ontomim#AnticoagulantHeparinique
+:AnticoagulantHeparinique rdf:type owl:Class ;
+                          rdfs:subClassOf :SangEtOrganesHematopoietiques ;
+                          rdfs:comment "Anticoagulant injectable de la famille de l'héparine. Code ATC : B01AB."@fr ;
+                          rdfs:label "Anticoagulant héparinique"@fr .
+
+
+###  https://w3id.org/ontomim#AntidepresseurISRS
+:AntidepresseurISRS rdf:type owl:Class ;
+                    rdfs:subClassOf :SystemeNerveux ;
+                    rdfs:comment "Antidépresseur qui augmente la sérotonine disponible, avec un risque hémorragique et de syndrome sérotoninergique en association. Code ATC : N06AB."@fr ;
+                    rdfs:label "Antidépresseur ISRS"@fr .
+
+
+###  https://w3id.org/ontomim#Antidiabetique
+:Antidiabetique rdf:type owl:Class ;
+                rdfs:subClassOf :VoiesDigestivesEtMetabolisme ;
+                owl:disjointWith :Prokinetique ;
+                rdfs:comment "Principe actif qui abaisse le taux de sucre dans le sang au cours du diabète. Code ATC : A10."@fr ;
+                rdfs:label "Antidiabétique"@fr .
+
+
+###  https://w3id.org/ontomim#AntifongiqueAzole
+:AntifongiqueAzole rdf:type owl:Class ;
+                   rdfs:subClassOf :AntiInfectieuxGeneral ;
+                   rdfs:comment "Principe actif contre les infections à champignons. Code ATC : J02AC."@fr ;
+                   rdfs:label "Antifongique azolé"@fr .
+
+
+###  https://w3id.org/ontomim#Antimetabolite
+:Antimetabolite rdf:type owl:Class ;
+                rdfs:subClassOf :AntineoplasiqueEtImmunomodulateur ;
+                rdfs:comment "Principe actif qui bloque la synthèse de l'ADN des cellules qui se divisent, utilisé contre certains cancers. Code ATC : L01B."@fr ;
+                rdfs:label "Antimétabolite"@fr .
+
+
+###  https://w3id.org/ontomim#AntineoplasiqueEtImmunomodulateur
+:AntineoplasiqueEtImmunomodulateur rdf:type owl:Class ;
+                                   rdfs:subClassOf :PrincipeActif ;
+                                   rdfs:comment "Groupe L de la classification ATC : traitements des cancers et principes actifs qui modulent l'immunité. Code ATC : L."@fr ;
+                                   rdfs:label "Antinéoplasiques et immunomodulateurs"@fr .
+
+
+###  https://w3id.org/ontomim#Antiparasitaire
+:Antiparasitaire rdf:type owl:Class ;
+                 rdfs:subClassOf :PrincipeActif ;
+                 rdfs:comment "Groupe P de la classification ATC : principes actifs contre les parasites. Code ATC : P."@fr ;
+                 rdfs:label "Antiparasitaires"@fr .
+
+
+###  https://w3id.org/ontomim#AntiprotozoaireNitroImidazole
+:AntiprotozoaireNitroImidazole rdf:type owl:Class ;
+                               rdfs:subClassOf :Antiparasitaire ;
+                               rdfs:comment "Principe actif contre les parasites formés d'une seule cellule (protozoaires). Code ATC : P01AB."@fr ;
+                               rdfs:label "Antiprotozoaire nitro-imidazolé"@fr .
+
+
+###  https://w3id.org/ontomim#Antipsychotique
+:Antipsychotique rdf:type owl:Class ;
+                 rdfs:subClassOf :SystemeNerveux ;
+                 rdfs:comment "Principe actif utilisé dans les psychoses. Certains allongent l'intervalle QT et exposent aux torsades de pointes. Code ATC : N05A."@fr ;
+                 rdfs:label "Antipsychotique"@fr .
+
+
+###  https://w3id.org/ontomim#Antitussif
+:Antitussif rdf:type owl:Class ;
+            rdfs:subClassOf :SystemeRespiratoire ;
+            rdfs:comment "Principe actif qui calme la toux. Code ATC : R05D."@fr ;
+            rdfs:label "Antitussif"@fr .
+
+
+###  https://w3id.org/ontomim#AntivitamineK
+:AntivitamineK rdf:type owl:Class ;
+               rdfs:subClassOf :SangEtOrganesHematopoietiques ;
+               rdfs:comment "Anticoagulant oral qui bloque l'action de la vitamine K dans la coagulation. Son effet se surveille par l'INR. Code ATC : B01AA."@fr ;
+               rdfs:label "Antivitamine K"@fr .
+
+
+###  https://w3id.org/ontomim#Benzodiazepine
+:Benzodiazepine rdf:type owl:Class ;
+                rdfs:subClassOf :SystemeNerveux ;
+                rdfs:comment "Anxiolytique et sédatif, qui majore la dépression respiratoire des opioïdes. Code ATC : N05BA."@fr ;
+                rdfs:label "Benzodiazépine"@fr .
+
+
+###  https://w3id.org/ontomim#Betabloquant
+:Betabloquant rdf:type owl:Class ;
+              rdfs:subClassOf :SystemeCardiovasculaire ;
+              rdfs:comment "Principe actif qui ralentit le cœur et baisse la tension en bloquant les récepteurs bêta-adrénergiques. Code ATC : C07."@fr ;
+              rdfs:label "Bêtabloquant"@fr .
+
+
+###  https://w3id.org/ontomim#Cardiotonique
+:Cardiotonique rdf:type owl:Class ;
+               rdfs:subClassOf :SystemeCardiovasculaire ;
+               rdfs:comment "Principe actif qui renforce la contraction du cœur et ralentit sa fréquence. Code ATC : C01A."@fr ;
+               rdfs:label "Cardiotonique"@fr .
+
+
+###  https://w3id.org/ontomim#DeriveImidazole
+:DeriveImidazole rdf:type owl:Class ;
+                 rdfs:subClassOf :AntiInfectieuxGeneral ;
+                 rdfs:comment "Anti-infectieux actif sur les bactéries anaérobies. Code ATC : J01XD."@fr ;
+                 rdfs:label "Dérivé imidazolé"@fr .
+
+
+###  https://w3id.org/ontomim#DeriveNitre
+:DeriveNitre rdf:type owl:Class ;
+             rdfs:subClassOf :SystemeCardiovasculaire ;
+             rdfs:comment "Vasodilatateur utilisé dans l'angine de poitrine. Code ATC : C01DA."@fr ;
+             rdfs:label "Dérivé nitré"@fr .
+
+
+###  https://w3id.org/ontomim#Diuretique
+:Diuretique rdf:type owl:Class ;
+            rdfs:subClassOf :SystemeCardiovasculaire ;
+            rdfs:comment "Principe actif qui augmente l'élimination d'eau et de sel par les reins. Code ATC : C03."@fr ;
+            rdfs:label "Diurétique"@fr .
+
+
+###  https://w3id.org/ontomim#DiuretiqueDeLAnse
+:DiuretiqueDeLAnse rdf:type owl:Class ;
+                   rdfs:subClassOf :Diuretique ;
+                   owl:disjointWith :DiuretiqueEpargneurPotassium ;
+                   rdfs:comment "Diurétique puissant qui agit sur l'anse de Henle du rein et fait baisser le potassium. Code ATC : C03C."@fr ;
+                   rdfs:label "Diurétique de l'anse"@fr .
+
+
+###  https://w3id.org/ontomim#DiuretiqueEpargneurPotassium
+:DiuretiqueEpargneurPotassium rdf:type owl:Class ;
+                              rdfs:subClassOf :Diuretique ;
+                              rdfs:comment "Diurétique qui retient le potassium, avec un risque d'hyperkaliémie. Code ATC : C03D."@fr ;
+                              rdfs:label "Diurétique épargneur de potassium"@fr .
+
+
+###  https://w3id.org/ontomim#EffetIndesirable
+:EffetIndesirable rdf:type owl:Class ;
+                  rdfs:comment "Effet nocif et non recherché d'un traitement. Dans OntoMIM, c'est le risque principal qu'entraîne une interaction : hémorragie, torsades de pointes…"@fr ;
+                  rdfs:label "Effet indésirable"@fr .
+
+
+###  https://w3id.org/ontomim#Enfant
+:Enfant rdf:type owl:Class ;
+        owl:equivalentClass [ owl:intersectionOf ( :Patient
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty :age ;
+                                                     owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                          owl:onDatatype xsd:integer ;
+                                                                          owl:withRestrictions ( [ xsd:maxExclusive 18
+                                                                                                 ]
+                                                                                               )
+                                                                        ]
+                                                   ]
+                                                 ) ;
+                              rdf:type owl:Class
+                            ] ;
+        rdfs:subClassOf :Patient ;
+        rdfs:comment "Patient de moins de 18 ans. Classe définie par l'âge."@fr ;
+        rdfs:label "Enfant"@fr .
+
+
+###  https://w3id.org/ontomim#EtatClinique
+:EtatClinique rdf:type owl:Class ;
+              rdfs:comment "Situation du patient qui peut rendre un principe actif dangereux : maladie, état physiologique ou antécédent."@fr ;
+              rdfs:label "État clinique"@fr .
+
+
+###  https://w3id.org/ontomim#EtatPhysiologique
+:EtatPhysiologique rdf:type owl:Class ;
+                   rdfs:subClassOf :EtatClinique ;
+                   rdfs:comment "État normal de l'organisme qui modifie la tolérance aux médicaments, comme la grossesse."@fr ;
+                   rdfs:label "État physiologique"@fr .
+
+
+###  https://w3id.org/ontomim#FormeGalenique
+:FormeGalenique rdf:type owl:Class ;
+                rdfs:comment "Forme sous laquelle un médicament est présenté et administré : comprimé, gélule, solution buvable ou injectable…"@fr ;
+                rdfs:label "Forme galénique"@fr .
+
+
+###  https://w3id.org/ontomim#Immunosuppresseur
+:Immunosuppresseur rdf:type owl:Class ;
+                   rdfs:subClassOf :AntineoplasiqueEtImmunomodulateur ;
+                   rdfs:comment "Principe actif qui freine le système immunitaire, utilisé dans des maladies auto-immunes comme la polyarthrite rhumatoïde. Code ATC : L04A."@fr ;
+                   rdfs:label "Immunosuppresseur"@fr .
+
+
+###  https://w3id.org/ontomim#InhibiteurEnzymeConversion
+:InhibiteurEnzymeConversion rdf:type owl:Class ;
+                            rdfs:subClassOf :SystemeCardiovasculaire ;
+                            rdfs:comment "Antihypertenseur qui bloque la formation de l'angiotensine II. Code ATC : C09A."@fr ;
+                            rdfs:label "Inhibiteur de l'enzyme de conversion"@fr .
+
+
+###  https://w3id.org/ontomim#InhibiteurPhosphodiesterase5
+:InhibiteurPhosphodiesterase5 rdf:type owl:Class ;
+                              rdfs:subClassOf :SystemeGenitoUrinaire ;
+                              rdfs:comment "Vasodilatateur utilisé dans les troubles de l'érection. Code ATC : G04BE."@fr ;
+                              rdfs:label "Inhibiteur de la phosphodiestérase de type 5"@fr .
+
+
+###  https://w3id.org/ontomim#Interaction
+:Interaction rdf:type owl:Class ;
+             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                               owl:onProperty :aPourRisque ;
+                               owl:someValuesFrom :EffetIndesirable
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :impliquePrincipeActif ;
+                               owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                               owl:onClass :PrincipeActif
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :conduiteATenir ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :effet ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :entreeThesaurus ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :pageThesaurus ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:positiveInteger
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :conditionNiveau ;
+                               owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] ;
+             owl:disjointUnionOf ( :InteractionAPrendreEnCompte
+                                   :InteractionContreIndiquee
+                                   :InteractionDeconseillee
+                                   :InteractionPrecautionEmploi
+                                 ) ;
+             rdfs:comment "Modification de l'effet d'un principe actif par un autre pris en même temps. Le thésaurus de l'ANSM la décrit par un niveau de gravité, un effet et une conduite à tenir."@fr ;
+             rdfs:label "Interaction médicamenteuse"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAPrendreEnCompte
+:InteractionAPrendreEnCompte rdf:type owl:Class ;
+                             rdfs:subClassOf :Interaction ;
+                             rdfs:comment "Risque, le plus souvent d'addition d'effets, que le prescripteur doit connaître, sans recommandation pratique précise."@fr ;
+                             rdfs:label "À prendre en compte"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionContreIndiquee
+:InteractionContreIndiquee rdf:type owl:Class ;
+                           rdfs:subClassOf :Interaction ;
+                           rdfs:comment "Niveau de gravité le plus élevé du thésaurus : les deux principes actifs ne doivent jamais être associés."@fr ;
+                           rdfs:label "Interaction contre-indiquée"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionDeconseillee
+:InteractionDeconseillee rdf:type owl:Class ;
+                         rdfs:subClassOf :Interaction ;
+                         rdfs:comment "Association à éviter, sauf nécessité, avec une surveillance étroite."@fr ;
+                         rdfs:label "Association déconseillée"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionPharmacocinetique
+:InteractionPharmacocinetique rdf:type owl:Class ;
+                              rdfs:subClassOf :Interaction ;
+                              rdfs:comment "Un principe actif modifie l'absorption, le métabolisme ou l'élimination de l'autre, donc sa concentration dans le sang."@fr ;
+                              rdfs:label "Interaction pharmacocinétique"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionPharmacodynamique
+:InteractionPharmacodynamique rdf:type owl:Class ;
+                              rdfs:subClassOf :Interaction ;
+                              rdfs:comment "Les effets des deux principes actifs s'additionnent ou s'opposent, sans modification de leurs concentrations."@fr ;
+                              rdfs:label "Interaction pharmacodynamique"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionPrecautionEmploi
+:InteractionPrecautionEmploi rdf:type owl:Class ;
+                             rdfs:subClassOf :Interaction ;
+                             rdfs:comment "Association possible à condition de respecter des précautions : surveillance, adaptation de la dose."@fr ;
+                             rdfs:label "Précaution d'emploi"@fr .
+
+
+###  https://w3id.org/ontomim#Macrolide
+:Macrolide rdf:type owl:Class ;
+           rdfs:subClassOf :AntiInfectieuxGeneral ;
+           rdfs:comment "Antibiotique de la famille des macrolides. Certains, comme la clarithromycine, inhibent fortement le métabolisme hépatique (CYP3A4). Code ATC : J01FA."@fr ;
+           rdfs:label "Macrolide"@fr .
+
+
+###  https://w3id.org/ontomim#Medicament
+:Medicament rdf:type owl:Class ;
+            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                              owl:onProperty :contientPrincipeActif ;
+                              owl:someValuesFrom :PrincipeActif
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :aPourFormeGalenique ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onClass :FormeGalenique
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :codeCIS ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:string
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :dosage ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:string
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :nomCommercial ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:string
+                            ] ;
+            rdfs:comment "Produit commercialisé sous un nom, qui contient un ou plusieurs principes actifs à un dosage donné, sous une forme galénique."@fr ;
+            rdfs:label "Médicament"@fr .
+
+
+###  https://w3id.org/ontomim#MuscleEtSquelette
+:MuscleEtSquelette rdf:type owl:Class ;
+                   rdfs:subClassOf :PrincipeActif ;
+                   rdfs:comment "Groupe M de la classification ATC : principes actifs de l'appareil locomoteur, dont les anti-inflammatoires. Code ATC : M."@fr ;
+                   rdfs:label "Muscle et squelette"@fr .
+
+
+###  https://w3id.org/ontomim#Pathologie
+:Pathologie rdf:type owl:Class ;
+            rdfs:subClassOf :EtatClinique ;
+            rdfs:comment "Maladie ou trouble de santé. Elle sert à décrire l'état du patient et les indications des principes actifs."@fr ;
+            rdfs:label "Pathologie"@fr .
+
+
+###  https://w3id.org/ontomim#Patient
+:Patient rdf:type owl:Class ;
+         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                           owl:onProperty :age ;
+                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                           owl:onDataRange xsd:nonNegativeInteger
+                         ] ;
+         owl:disjointUnionOf ( :Adulte
+                               :Enfant
+                               :PersonneAgee
+                             ) ;
+         rdfs:comment "Personne qui reçoit une prescription. Elle est décrite par son âge, ses états cliniques et ses allergies."@fr ;
+         rdfs:label "Patient"@fr .
+
+
+###  https://w3id.org/ontomim#Penicilline
+:Penicilline rdf:type owl:Class ;
+             rdfs:subClassOf :AntiInfectieuxGeneral ;
+             rdfs:comment "Antibiotique de la famille des pénicillines, souvent en cause dans les allergies médicamenteuses. Code ATC : J01C."@fr ;
+             rdfs:label "Pénicilline"@fr .
+
+
+###  https://w3id.org/ontomim#PersonneAgee
+:PersonneAgee rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( :Patient
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :age ;
+                                                           owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                owl:onDatatype xsd:integer ;
+                                                                                owl:withRestrictions ( [ xsd:minInclusive 65
+                                                                                                       ]
+                                                                                                     )
+                                                                              ]
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] ;
+              rdfs:subClassOf :Patient ;
+              rdfs:comment "Patient de 65 ans et plus. Classe définie par l'âge."@fr ;
+              rdfs:label "Personne âgée"@fr .
+
+
+###  https://w3id.org/ontomim#Prescription
+:Prescription rdf:type owl:Class ;
+              rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                owl:onProperty :comporteMedicament ;
+                                owl:someValuesFrom :Medicament
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :concernePatient ;
+                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                owl:onClass :Patient
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :datePrescription ;
+                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                owl:onDataRange xsd:date
+                              ] ;
+              rdfs:comment "Ensemble des médicaments prescrits à un patient à une date donnée."@fr ;
+              rdfs:label "Prescription"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionAvecAllergie
+:PrescriptionAvecAllergie rdf:type owl:Class ;
+                          owl:equivalentClass [ owl:intersectionOf ( :Prescription
+                                                                     [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty :presenteAllergie ;
+                                                                       owl:someValuesFrom :Medicament
+                                                                     ]
+                                                                   ) ;
+                                                rdf:type owl:Class
+                                              ] ;
+                          rdfs:subClassOf :PrescriptionAvecConflit ;
+                          rdfs:comment "Prescription qui comporte un médicament contenant un principe actif auquel le patient est allergique."@fr ;
+                          rdfs:label "Prescription avec allergie"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionAvecConflit
+:PrescriptionAvecConflit rdf:type owl:Class ;
+                         owl:equivalentClass [ rdf:type owl:Class ;
+                                               owl:unionOf ( :PrescriptionAvecAllergie
+                                                             :PrescriptionAvecContreIndication
+                                                             :PrescriptionAvecDoublon
+                                                             :PrescriptionAvecInteraction
+                                                           )
+                                             ] ;
+                         rdfs:subClassOf :Prescription ;
+                         rdfs:comment "Prescription qui présente au moins un conflit. Classe définie, remplie par le raisonneur."@fr ;
+                         rdfs:label "Prescription avec conflit"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionAvecContreIndication
+:PrescriptionAvecContreIndication rdf:type owl:Class ;
+                                  owl:equivalentClass [ owl:intersectionOf ( :Prescription
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty :presenteContreIndication ;
+                                                                               owl:someValuesFrom :Medicament
+                                                                             ]
+                                                                           ) ;
+                                                        rdf:type owl:Class
+                                                      ] ;
+                                  rdfs:subClassOf :PrescriptionAvecConflit ;
+                                  rdfs:comment "Prescription qui comporte un médicament contre-indiqué compte tenu d'un état clinique du patient."@fr ;
+                                  rdfs:label "Prescription avec contre-indication"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionAvecDoublon
+:PrescriptionAvecDoublon rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :Prescription
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :presenteDoublon ;
+                                                                      owl:someValuesFrom :PrincipeActif
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:subClassOf :PrescriptionAvecConflit ;
+                         rdfs:comment "Prescription qui comporte deux médicaments différents contenant le même principe actif, ce qui cumule les doses."@fr ;
+                         rdfs:label "Prescription avec doublon"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionAvecInteraction
+:PrescriptionAvecInteraction rdf:type owl:Class ;
+                             owl:equivalentClass [ owl:intersectionOf ( :Prescription
+                                                                        [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty :presenteInteraction ;
+                                                                          owl:someValuesFrom :Interaction
+                                                                        ]
+                                                                      ) ;
+                                                   rdf:type owl:Class
+                                                 ] ;
+                             rdfs:subClassOf :PrescriptionAvecConflit ;
+                             rdfs:comment "Prescription qui associe deux principes actifs liés par une interaction."@fr ;
+                             rdfs:label "Prescription avec interaction"@fr .
+
+
+###  https://w3id.org/ontomim#PrincipeActif
+:PrincipeActif rdf:type owl:Class ;
+               rdfs:subClassOf [ rdf:type owl:Class ;
+                                 owl:unionOf ( :AntiInfectieuxGeneral
+                                               :AntineoplasiqueEtImmunomodulateur
+                                               :Antiparasitaire
+                                               :MuscleEtSquelette
+                                               :SangEtOrganesHematopoietiques
+                                               :SystemeCardiovasculaire
+                                               :SystemeGenitoUrinaire
+                                               :SystemeNerveux
+                                               :SystemeRespiratoire
+                                               :VoiesDigestivesEtMetabolisme
+                                             )
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :aPourIndication ;
+                                 owl:someValuesFrom :Pathologie
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :codeATC ;
+                                 owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onDataRange xsd:string
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :nomDCI ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onDataRange xsd:string
+                               ] ;
+               rdfs:comment "Substance d'un médicament qui produit l'effet thérapeutique. Il est désigné par sa dénomination commune internationale (DCI) et classé par son code ATC."@fr ;
+               rdfs:label "Principe actif"@fr .
+
+
+###  https://w3id.org/ontomim#Prokinetique
+:Prokinetique rdf:type owl:Class ;
+              rdfs:subClassOf :VoiesDigestivesEtMetabolisme ;
+              rdfs:comment "Principe actif qui accélère la vidange de l'estomac, utilisé contre les nausées et les vomissements. Code ATC : A03F."@fr ;
+              rdfs:label "Prokinétique"@fr .
+
+
+###  https://w3id.org/ontomim#SangEtOrganesHematopoietiques
+:SangEtOrganesHematopoietiques rdf:type owl:Class ;
+                               rdfs:subClassOf :PrincipeActif ;
+                               rdfs:comment "Groupe B de la classification ATC : principes actifs qui agissent sur le sang et la coagulation. Code ATC : B."@fr ;
+                               rdfs:label "Sang et organes hématopoïétiques"@fr .
+
+
+###  https://w3id.org/ontomim#Statine
+:Statine rdf:type owl:Class ;
+         rdfs:subClassOf :SystemeCardiovasculaire ;
+         rdfs:comment "Hypolipémiant qui freine la fabrication du cholestérol par le foie. Code ATC : C10AA."@fr ;
+         rdfs:label "Statine"@fr .
+
+
+###  https://w3id.org/ontomim#SystemeCardiovasculaire
+:SystemeCardiovasculaire rdf:type owl:Class ;
+                         rdfs:subClassOf :PrincipeActif ;
+                         rdfs:comment "Groupe C de la classification ATC : principes actifs du cœur et des vaisseaux. Code ATC : C."@fr ;
+                         rdfs:label "Système cardiovasculaire"@fr .
+
+
+###  https://w3id.org/ontomim#SystemeGenitoUrinaire
+:SystemeGenitoUrinaire rdf:type owl:Class ;
+                       rdfs:subClassOf :PrincipeActif ;
+                       rdfs:comment "Groupe G de la classification ATC : principes actifs de l'appareil génital et urinaire. Code ATC : G."@fr ;
+                       rdfs:label "Système génito-urinaire et hormones sexuelles"@fr .
+
+
+###  https://w3id.org/ontomim#SystemeNerveux
+:SystemeNerveux rdf:type owl:Class ;
+                rdfs:subClassOf :PrincipeActif ;
+                rdfs:comment "Groupe N de la classification ATC : antalgiques et principes actifs du système nerveux et du psychisme. Code ATC : N."@fr ;
+                rdfs:label "Système nerveux"@fr .
+
+
+###  https://w3id.org/ontomim#SystemeRespiratoire
+:SystemeRespiratoire rdf:type owl:Class ;
+                     rdfs:subClassOf :PrincipeActif ;
+                     rdfs:comment "Groupe R de la classification ATC : principes actifs de l'appareil respiratoire. Code ATC : R."@fr ;
+                     rdfs:label "Système respiratoire"@fr .
+
+
+###  https://w3id.org/ontomim#Thymoregulateur
+:Thymoregulateur rdf:type owl:Class ;
+                 rdfs:subClassOf :SystemeNerveux ;
+                 rdfs:comment "Principe actif qui stabilise l'humeur dans le trouble bipolaire. Sa concentration sanguine (lithémie) doit être surveillée. Code ATC : N05AN."@fr ;
+                 rdfs:label "Thymorégulateur"@fr .
+
+
+###  https://w3id.org/ontomim#VoiesDigestivesEtMetabolisme
+:VoiesDigestivesEtMetabolisme rdf:type owl:Class ;
+                              rdfs:subClassOf :PrincipeActif ;
+                              rdfs:comment "Groupe A de la classification ATC : principes actifs du tube digestif et du métabolisme. Code ATC : A."@fr ;
+                              rdfs:label "Voies digestives et métabolisme"@fr .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://w3id.org/ontomim#AcideAcetylsalicylique
+:AcideAcetylsalicylique rdf:type owl:NamedIndividual ,
+                                 :AnalgesiqueNonOpioide ,
+                                 :AntiagregantPlaquettaire ;
+                        :aPourIndication :Douleur ,
+                                         :Fievre ;
+                        :estContreIndiqueEnCas :AntecedentHemorragieDigestiveSousAINS ,
+                                               :GrossesseAPartirDu6eMois ,
+                                               :InsuffisanceCardiaqueSevere ,
+                                               :InsuffisanceHepatiqueSevere ,
+                                               :InsuffisanceRenaleSevere ,
+                                               :UlcereGastroduodenalEvolutif ;
+                        :codeATC "B01AC06" ,
+                                 "N02BA01" ;
+                        :nomDCI "acide acétylsalicylique" ;
+                        rdfs:label "acide acétylsalicylique"@fr ;
+                        <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q18216> .
+
+
+###  https://w3id.org/ontomim#Advil
+:Advil rdf:type owl:NamedIndividual ,
+                :Medicament ;
+       :aPourFormeGalenique :ComprimeEnrobe ;
+       :contientPrincipeActif :Ibuprofene ;
+       :codeCIS "63646874" ;
+       :dosage "400 mg" ;
+       :nomCommercial "ADVIL 400 mg, comprimé enrobé" ;
+       rdfs:label "ADVIL 400 mg, comprimé enrobé"@fr ;
+       rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/63646874/extrait> .
+
+
+###  https://w3id.org/ontomim#Aldactone
+:Aldactone rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :ComprimeSecable ;
+           :contientPrincipeActif :Spironolactone ;
+           :codeCIS "64565845" ;
+           :dosage "25 mg" ;
+           :nomCommercial "ALDACTONE 25 mg, comprimé sécable" ;
+           rdfs:label "ALDACTONE 25 mg, comprimé sécable"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/64565845/extrait> .
+
+
+###  https://w3id.org/ontomim#Allaitement
+:Allaitement rdf:type owl:NamedIndividual ,
+                      :EtatPhysiologique ;
+             rdfs:label "allaitement"@fr .
+
+
+###  https://w3id.org/ontomim#Amiodarone
+:Amiodarone rdf:type owl:NamedIndividual ,
+                     :Antiarythmique ;
+            :aPourIndication :TroubleDuRythmeCardiaque ;
+            :estContreIndiqueEnCas :Allaitement ,
+                                   :GrossesseDeuxiemeEtTroisiemeTrimestres ;
+            :codeATC "C01BD01" ;
+            :nomDCI "amiodarone" ;
+            rdfs:label "amiodarone"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q410061> .
+
+
+###  https://w3id.org/ontomim#Amoxicilline
+:Amoxicilline rdf:type owl:NamedIndividual ,
+                       :Penicilline ;
+              :aPourIndication :InfectionBacterienne ;
+              :codeATC "J01CA04" ;
+              :nomDCI "amoxicilline" ;
+              rdfs:label "amoxicilline"@fr ;
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q201928> .
+
+
+###  https://w3id.org/ontomim#Angor
+:Angor rdf:type owl:NamedIndividual ,
+                :Pathologie ;
+       rdfs:label "angor"@fr .
+
+
+###  https://w3id.org/ontomim#AntecedentHemorragieDigestiveSousAINS
+:AntecedentHemorragieDigestiveSousAINS rdf:type owl:NamedIndividual ,
+                                                :Antecedent ;
+                                       rdfs:label "antécédent d'hémorragie digestive sous AINS"@fr .
+
+
+###  https://w3id.org/ontomim#Anxiete
+:Anxiete rdf:type owl:NamedIndividual ,
+                  :Pathologie ;
+         rdfs:label "anxiété"@fr .
+
+
+###  https://w3id.org/ontomim#Aspegic
+:Aspegic rdf:type owl:NamedIndividual ,
+                  :Medicament ;
+         :aPourFormeGalenique :PoudrePourSolutionBuvable ;
+         :contientPrincipeActif :AcideAcetylsalicylique ;
+         :codeCIS "61162942" ;
+         :dosage "500 mg" ;
+         :nomCommercial "ASPEGIC 500 mg, poudre pour solution buvable en sachet-dose" ;
+         rdfs:label "ASPEGIC 500 mg, poudre pour solution buvable en sachet-dose"@fr ;
+         rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/61162942/extrait> .
+
+
+###  https://w3id.org/ontomim#Atorvastatine
+:Atorvastatine rdf:type owl:NamedIndividual ,
+                        :Statine ;
+               :aPourIndication :Hypercholesterolemie ;
+               :codeATC "C10AA05" ;
+               :nomDCI "atorvastatine" ;
+               rdfs:label "atorvastatine"@fr ;
+               <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q668093> .
+
+
+###  https://w3id.org/ontomim#Bisoprolol
+:Bisoprolol rdf:type owl:NamedIndividual ,
+                     :Betabloquant ;
+            :aPourIndication :InsuffisanceCardiaque ;
+            :codeATC "C07AB07" ;
+            :nomDCI "bisoprolol" ;
+            rdfs:label "bisoprolol"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q412515> .
+
+
+###  https://w3id.org/ontomim#Bradycardie
+:Bradycardie rdf:type owl:NamedIndividual ,
+                      :EffetIndesirable ;
+             rdfs:label "bradycardie"@fr .
+
+
+###  https://w3id.org/ontomim#Calciparine
+:Calciparine rdf:type owl:NamedIndividual ,
+                      :Medicament ;
+             :aPourFormeGalenique :SolutionInjectable ;
+             :contientPrincipeActif :Heparine ;
+             :codeCIS "69636132" ;
+             :dosage "5 000 UI/0,2 mL" ;
+             :nomCommercial "CALCIPARINE 5 000 UI/0,2 mL, solution injectable en seringue préremplie (sous cutanée)" ;
+             rdfs:label "CALCIPARINE 5 000 UI/0,2 mL, solution injectable en seringue préremplie (sous cutanée)"@fr ;
+             rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/69636132/extrait> .
+
+
+###  https://w3id.org/ontomim#Cardensiel
+:Cardensiel rdf:type owl:NamedIndividual ,
+                     :Medicament ;
+            :aPourFormeGalenique :ComprimePelliculeSecable ;
+            :contientPrincipeActif :Bisoprolol ;
+            :codeCIS "60077574" ;
+            :dosage "2,5 mg" ;
+            :nomCommercial "CARDENSIEL 2,5 mg, comprimé pelliculé sécable" ;
+            rdfs:label "CARDENSIEL 2,5 mg, comprimé pelliculé sécable"@fr ;
+            rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/60077574/extrait> .
+
+
+###  https://w3id.org/ontomim#Citalopram
+:Citalopram rdf:type owl:NamedIndividual ,
+                     :AntidepresseurISRS ;
+            :aPourIndication :EpisodeDepressifMajeur ;
+            :estContreIndiqueEnCas :InsuffisanceRenaleSevere ;
+            :codeATC "N06AB04" ;
+            :nomDCI "citalopram" ;
+            rdfs:label "citalopram"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q409672> .
+
+
+###  https://w3id.org/ontomim#ClamoxylGelule
+:ClamoxylGelule rdf:type owl:NamedIndividual ,
+                         :Medicament ;
+                :aPourFormeGalenique :Gelule ;
+                :contientPrincipeActif :Amoxicilline ;
+                :codeCIS "67707794" ;
+                :dosage "500 mg" ;
+                :nomCommercial "CLAMOXYL 500 mg, gélule" ;
+                rdfs:label "CLAMOXYL 500 mg, gélule"@fr ;
+                rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/67707794/extrait> .
+
+
+###  https://w3id.org/ontomim#ClamoxylSuspensionBuvable
+:ClamoxylSuspensionBuvable rdf:type owl:NamedIndividual ,
+                                    :Medicament ;
+                           :aPourFormeGalenique :PoudrePourSuspensionBuvable ;
+                           :contientPrincipeActif :Amoxicilline ;
+                           :codeCIS "67140810" ;
+                           :dosage "250 mg/5 ml" ;
+                           :nomCommercial "CLAMOXYL 250 mg/5 ml, poudre pour suspension buvable" ;
+                           rdfs:label "CLAMOXYL 250 mg/5 ml, poudre pour suspension buvable"@fr ;
+                           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/67140810/extrait> .
+
+
+###  https://w3id.org/ontomim#Clarithromycine
+:Clarithromycine rdf:type owl:NamedIndividual ,
+                          :Macrolide ;
+                 :aPourIndication :InfectionBacterienne ;
+                 :codeATC "J01FA09" ;
+                 :nomDCI "clarithromycine" ;
+                 rdfs:label "clarithromycine"@fr ;
+                 <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q118551> .
+
+
+###  https://w3id.org/ontomim#Clopidogrel
+:Clopidogrel rdf:type owl:NamedIndividual ,
+                      :AntiagregantPlaquettaire ;
+             :aPourIndication :EvenementAtherothrombotique ;
+             :estContreIndiqueEnCas :InsuffisanceHepatiqueSevere ,
+                                    :UlcereGastroduodenalEvolutif ;
+             :codeATC "B01AC04" ;
+             :nomDCI "clopidogrel" ;
+             rdfs:label "clopidogrel"@fr ;
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q410237> .
+
+
+###  https://w3id.org/ontomim#Codeine
+:Codeine rdf:type owl:NamedIndividual ,
+                  :Antitussif ;
+         :aPourIndication :Douleur ;
+         :estContreIndiqueEnCas :Allaitement ,
+                                :InsuffisanceRespiratoireSevere ;
+         :codeATC "R05DA04" ;
+         :nomDCI "codéine" ;
+         rdfs:label "codéine"@fr ;
+         <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q174723> .
+
+
+###  https://w3id.org/ontomim#Codoliprane
+:Codoliprane rdf:type owl:NamedIndividual ,
+                      :Medicament ;
+             :aPourFormeGalenique :Comprime ;
+             :contientPrincipeActif :Codeine ,
+                                    :Paracetamol ;
+             :codeCIS "60904643" ;
+             :dosage "500 mg/30 mg" ;
+             :nomCommercial "CODOLIPRANE 500 mg/30 mg, comprimé" ;
+             rdfs:label "CODOLIPRANE 500 mg/30 mg, comprimé"@fr ;
+             rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/60904643/extrait> .
+
+
+###  https://w3id.org/ontomim#Comprime
+:Comprime rdf:type owl:NamedIndividual ,
+                   :FormeGalenique ;
+          rdfs:label "comprimé"@fr .
+
+
+###  https://w3id.org/ontomim#ComprimeEnrobe
+:ComprimeEnrobe rdf:type owl:NamedIndividual ,
+                         :FormeGalenique ;
+                rdfs:label "comprimé enrobé"@fr .
+
+
+###  https://w3id.org/ontomim#ComprimeEnrobeGastroResistant
+:ComprimeEnrobeGastroResistant rdf:type owl:NamedIndividual ,
+                                        :FormeGalenique ;
+                               rdfs:label "comprimé enrobé gastro-résistant"@fr .
+
+
+###  https://w3id.org/ontomim#ComprimePellicule
+:ComprimePellicule rdf:type owl:NamedIndividual ,
+                            :FormeGalenique ;
+                   rdfs:label "comprimé pelliculé"@fr .
+
+
+###  https://w3id.org/ontomim#ComprimePelliculeSecable
+:ComprimePelliculeSecable rdf:type owl:NamedIndividual ,
+                                   :FormeGalenique ;
+                          rdfs:label "comprimé pelliculé sécable"@fr .
+
+
+###  https://w3id.org/ontomim#ComprimeSecable
+:ComprimeSecable rdf:type owl:NamedIndividual ,
+                          :FormeGalenique ;
+                 rdfs:label "comprimé sécable"@fr .
+
+
+###  https://w3id.org/ontomim#Convulsions
+:Convulsions rdf:type owl:NamedIndividual ,
+                      :EffetIndesirable ;
+             rdfs:label "convulsions"@fr .
+
+
+###  https://w3id.org/ontomim#Cordarone
+:Cordarone rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :ComprimeSecable ;
+           :contientPrincipeActif :Amiodarone ;
+           :codeCIS "64408662" ;
+           :dosage "200 mg" ;
+           :nomCommercial "CORDARONE 200 mg, comprimé sécable" ;
+           rdfs:label "CORDARONE 200 mg, comprimé sécable"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/64408662/extrait> .
+
+
+###  https://w3id.org/ontomim#Coumadine
+:Coumadine rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :ComprimeSecable ;
+           :contientPrincipeActif :Warfarine ;
+           :codeCIS "63245753" ;
+           :dosage "5 mg" ;
+           :nomCommercial "COUMADINE 5 mg, comprimé sécable" ;
+           rdfs:label "COUMADINE 5 mg, comprimé sécable"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/63245753/extrait> .
+
+
+###  https://w3id.org/ontomim#DepressionRespiratoire
+:DepressionRespiratoire rdf:type owl:NamedIndividual ,
+                                 :EffetIndesirable ;
+                        rdfs:label "dépression respiratoire"@fr .
+
+
+###  https://w3id.org/ontomim#DiabeteDeType2
+:DiabeteDeType2 rdf:type owl:NamedIndividual ,
+                         :Pathologie ;
+                rdfs:label "diabète de type 2"@fr .
+
+
+###  https://w3id.org/ontomim#Diazepam
+:Diazepam rdf:type owl:NamedIndividual ,
+                   :Benzodiazepine ;
+          :aPourIndication :Anxiete ;
+          :estContreIndiqueEnCas :InsuffisanceHepatiqueSevere ,
+                                 :InsuffisanceRespiratoireSevere ;
+          :codeATC "N05BA01" ;
+          :nomDCI "diazépam" ;
+          rdfs:label "diazépam"@fr ;
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q210402> .
+
+
+###  https://w3id.org/ontomim#Diclofenac
+:Diclofenac rdf:type owl:NamedIndividual ,
+                     :AntiInflammatoireNonSteroidien ;
+            :aPourIndication :PolyarthriteRhumatoide ;
+            :estContreIndiqueEnCas :AntecedentHemorragieDigestiveSousAINS ,
+                                   :GrossesseAPartirDu6eMois ,
+                                   :InsuffisanceCardiaqueSevere ,
+                                   :InsuffisanceHepatiqueSevere ,
+                                   :InsuffisanceRenaleSevere ,
+                                   :UlcereGastroduodenalEvolutif ;
+            :codeATC "M01AB05" ;
+            :nomDCI "diclofénac" ;
+            rdfs:label "diclofénac"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q244408> .
+
+
+###  https://w3id.org/ontomim#Digoxine
+:Digoxine rdf:type owl:NamedIndividual ,
+                   :Cardiotonique ;
+          :aPourIndication :InsuffisanceCardiaque ,
+                           :TroubleDuRythmeCardiaque ;
+          :codeATC "C01AA05" ;
+          :nomDCI "digoxine" ;
+          rdfs:label "digoxine"@fr ;
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422222> .
+
+
+###  https://w3id.org/ontomim#DigoxineNativelle
+:DigoxineNativelle rdf:type owl:NamedIndividual ,
+                            :Medicament ;
+                   :aPourFormeGalenique :Comprime ;
+                   :contientPrincipeActif :Digoxine ;
+                   :codeCIS "67681303" ;
+                   :dosage "0,25 mg" ;
+                   :nomCommercial "DIGOXINE NATIVELLE 0,25 mg, comprimé" ;
+                   rdfs:label "DIGOXINE NATIVELLE 0,25 mg, comprimé"@fr ;
+                   rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/67681303/extrait> .
+
+
+###  https://w3id.org/ontomim#Doliprane
+:Doliprane rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :Comprime ;
+           :contientPrincipeActif :Paracetamol ;
+           :codeCIS "60234100" ;
+           :dosage "1000 mg" ;
+           :nomCommercial "DOLIPRANE 1000 mg, comprimé" ;
+           rdfs:label "DOLIPRANE 1000 mg, comprimé"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/60234100/extrait> .
+
+
+###  https://w3id.org/ontomim#Domperidone
+:Domperidone rdf:type owl:NamedIndividual ,
+                      :Prokinetique ;
+             :aPourIndication :NauseesEtVomissements ;
+             :estContreIndiqueEnCas :InsuffisanceHepatiqueSevere ;
+             :codeATC "A03FA03" ;
+             :nomDCI "dompéridone" ;
+             rdfs:label "dompéridone"@fr ;
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q424238> .
+
+
+###  https://w3id.org/ontomim#DomperidoneBiogaran
+:DomperidoneBiogaran rdf:type owl:NamedIndividual ,
+                              :Medicament ;
+                     :aPourFormeGalenique :ComprimePellicule ;
+                     :contientPrincipeActif :Domperidone ;
+                     :codeCIS "63394334" ;
+                     :dosage "10 mg" ;
+                     :nomCommercial "DOMPERIDONE BIOGARAN 10 mg, comprimé pelliculé" ;
+                     rdfs:label "DOMPERIDONE BIOGARAN 10 mg, comprimé pelliculé"@fr ;
+                     rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/63394334/extrait> .
+
+
+###  https://w3id.org/ontomim#Douleur
+:Douleur rdf:type owl:NamedIndividual ,
+                  :Pathologie ;
+         rdfs:label "douleur"@fr .
+
+
+###  https://w3id.org/ontomim#EpisodeDepressifMajeur
+:EpisodeDepressifMajeur rdf:type owl:NamedIndividual ,
+                                 :Pathologie ;
+                        rdfs:label "épisode dépressif majeur"@fr .
+
+
+###  https://w3id.org/ontomim#EvenementAtherothrombotique
+:EvenementAtherothrombotique rdf:type owl:NamedIndividual ,
+                                      :Pathologie ;
+                             rdfs:label "événement athérothrombotique"@fr .
+
+
+###  https://w3id.org/ontomim#Fievre
+:Fievre rdf:type owl:NamedIndividual ,
+                 :Pathologie ;
+        rdfs:label "fièvre"@fr .
+
+
+###  https://w3id.org/ontomim#Flagyl
+:Flagyl rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :ComprimePellicule ;
+        :contientPrincipeActif :Metronidazole ;
+        :codeCIS "61659061" ;
+        :dosage "500 mg" ;
+        :nomCommercial "FLAGYL 500 mg, comprimé pelliculé" ;
+        rdfs:label "FLAGYL 500 mg, comprimé pelliculé"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/61659061/extrait> .
+
+
+###  https://w3id.org/ontomim#Fluconazole
+:Fluconazole rdf:type owl:NamedIndividual ,
+                      :AntifongiqueAzole ;
+             :aPourIndication :InfectionFongique ;
+             :codeATC "J02AC01" ;
+             :nomDCI "fluconazole" ;
+             rdfs:label "fluconazole"@fr ;
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q411478> .
+
+
+###  https://w3id.org/ontomim#Furosemide
+:Furosemide rdf:type owl:NamedIndividual ,
+                     :DiuretiqueDeLAnse ;
+            :aPourIndication :HypertensionArterielle ,
+                             :Oedeme ;
+            :codeATC "C03CA01" ;
+            :nomDCI "furosémide" ;
+            rdfs:label "furosémide"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q388801> .
+
+
+###  https://w3id.org/ontomim#Gelule
+:Gelule rdf:type owl:NamedIndividual ,
+                 :FormeGalenique ;
+        rdfs:label "gélule"@fr .
+
+
+###  https://w3id.org/ontomim#Glucophage
+:Glucophage rdf:type owl:NamedIndividual ,
+                     :Medicament ;
+            :aPourFormeGalenique :ComprimePellicule ;
+            :contientPrincipeActif :Metformine ;
+            :codeCIS "68583940" ;
+            :dosage "500 mg" ;
+            :nomCommercial "GLUCOPHAGE 500 mg, comprimé pelliculé" ;
+            rdfs:label "GLUCOPHAGE 500 mg, comprimé pelliculé"@fr ;
+            rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/68583940/extrait> .
+
+
+###  https://w3id.org/ontomim#Grossesse
+:Grossesse rdf:type owl:NamedIndividual ,
+                    :EtatPhysiologique ;
+           rdfs:label "grossesse"@fr .
+
+
+###  https://w3id.org/ontomim#GrossesseAPartirDu6eMois
+:GrossesseAPartirDu6eMois rdf:type owl:NamedIndividual ,
+                                   :EtatPhysiologique ;
+                          rdfs:label "grossesse à partir du 6e mois"@fr .
+
+
+###  https://w3id.org/ontomim#GrossesseDeuxiemeEtTroisiemeTrimestres
+:GrossesseDeuxiemeEtTroisiemeTrimestres rdf:type owl:NamedIndividual ,
+                                                 :EtatPhysiologique ;
+                                        rdfs:label "grossesse aux 2e et 3e trimestres"@fr .
+
+
+###  https://w3id.org/ontomim#Haldol
+:Haldol rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :Comprime ;
+        :contientPrincipeActif :Haloperidol ;
+        :codeCIS "61490049" ;
+        :dosage "1 mg" ;
+        :nomCommercial "HALDOL 1 mg, comprimé" ;
+        rdfs:label "HALDOL 1 mg, comprimé"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/61490049/extrait> .
+
+
+###  https://w3id.org/ontomim#Haloperidol
+:Haloperidol rdf:type owl:NamedIndividual ,
+                      :Antipsychotique ;
+             :aPourIndication :Schizophrenie ;
+             :codeATC "N05AD01" ;
+             :nomDCI "halopéridol" ;
+             rdfs:label "halopéridol"@fr ;
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q251347> .
+
+
+###  https://w3id.org/ontomim#Heparine
+:Heparine rdf:type owl:NamedIndividual ,
+                   :AnticoagulantHeparinique ;
+          :aPourIndication :MaladieThromboembolique ;
+          :codeATC "B01AB01" ;
+          :nomDCI "héparine" ;
+          rdfs:label "héparine"@fr ;
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q190016> .
+
+
+###  https://w3id.org/ontomim#Hypercholesterolemie
+:Hypercholesterolemie rdf:type owl:NamedIndividual ,
+                               :Pathologie ;
+                      rdfs:label "hypercholestérolémie"@fr .
+
+
+###  https://w3id.org/ontomim#Hyperkaliemie
+:Hyperkaliemie rdf:type owl:NamedIndividual ,
+                        :EffetIndesirable ;
+               rdfs:label "hyperkaliémie"@fr .
+
+
+###  https://w3id.org/ontomim#HypertensionArterielle
+:HypertensionArterielle rdf:type owl:NamedIndividual ,
+                                 :Pathologie ;
+                        rdfs:label "hypertension artérielle"@fr .
+
+
+###  https://w3id.org/ontomim#Hypotension
+:Hypotension rdf:type owl:NamedIndividual ,
+                      :EffetIndesirable ;
+             rdfs:label "hypotension"@fr .
+
+
+###  https://w3id.org/ontomim#Ibuprofene
+:Ibuprofene rdf:type owl:NamedIndividual ,
+                     :AntiInflammatoireNonSteroidien ;
+            :aPourIndication :Douleur ,
+                             :Fievre ;
+            :estContreIndiqueEnCas :AntecedentHemorragieDigestiveSousAINS ,
+                                   :GrossesseAPartirDu6eMois ,
+                                   :InsuffisanceCardiaqueSevere ,
+                                   :InsuffisanceHepatiqueSevere ,
+                                   :InsuffisanceRenaleSevere ,
+                                   :UlcereGastroduodenalEvolutif ;
+            :codeATC "M01AE01" ;
+            :nomDCI "ibuprofène" ;
+            rdfs:label "ibuprofène"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q186969> .
+
+
+###  https://w3id.org/ontomim#InfectionBacterienne
+:InfectionBacterienne rdf:type owl:NamedIndividual ,
+                               :Pathologie ;
+                      rdfs:label "infection bactérienne"@fr .
+
+
+###  https://w3id.org/ontomim#InfectionFongique
+:InfectionFongique rdf:type owl:NamedIndividual ,
+                            :Pathologie ;
+                   rdfs:label "infection fongique"@fr .
+
+
+###  https://w3id.org/ontomim#InfectionParasitaire
+:InfectionParasitaire rdf:type owl:NamedIndividual ,
+                               :Pathologie ;
+                      rdfs:label "infection parasitaire"@fr .
+
+
+###  https://w3id.org/ontomim#InsuffisanceCardiaque
+:InsuffisanceCardiaque rdf:type owl:NamedIndividual ,
+                                :Pathologie ;
+                       rdfs:label "insuffisance cardiaque"@fr .
+
+
+###  https://w3id.org/ontomim#InsuffisanceCardiaqueSevere
+:InsuffisanceCardiaqueSevere rdf:type owl:NamedIndividual ,
+                                      :Pathologie ;
+                             rdfs:label "insuffisance cardiaque sévère"@fr .
+
+
+###  https://w3id.org/ontomim#InsuffisanceHepatiqueSevere
+:InsuffisanceHepatiqueSevere rdf:type owl:NamedIndividual ,
+                                      :Pathologie ;
+                             rdfs:label "insuffisance hépatique sévère"@fr .
+
+
+###  https://w3id.org/ontomim#InsuffisanceRenaleSevere
+:InsuffisanceRenaleSevere rdf:type owl:NamedIndividual ,
+                                   :Pathologie ;
+                          rdfs:label "insuffisance rénale sévère"@fr .
+
+
+###  https://w3id.org/ontomim#InsuffisanceRespiratoireSevere
+:InsuffisanceRespiratoireSevere rdf:type owl:NamedIndividual ,
+                                         :Pathologie ;
+                                rdfs:label "insuffisance respiratoire sévère"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueClopidogrel
+:InteractionAcideAcetylsalicyliqueClopidogrel rdf:type owl:NamedIndividual ,
+                                                       :InteractionDeconseillee ,
+                                                       :InteractionPharmacodynamique ;
+                                              :aPourRisque :RisqueHemorragique ;
+                                              :impliquePrincipeActif :AcideAcetylsalicylique ,
+                                                                     :Clopidogrel ;
+                                              :conditionNiveau "AD en dehors du syndrome coronarien aigu ; PE dans cette indication validée." ;
+                                              :conduiteATenir "Association déconseillée : - en dehors des indications validées pour cette association dans les syndromes coronariens aigus. Précaution d'emploi : - dans les indications validées pour cette association dans les syndromes coronariens aigus. Surveillance clinique." ;
+                                              :effet "Majoration du risque hémorragique par addition des activités antiagrégantes plaquettaires." ;
+                                              :entreeThesaurus "ACIDE ACETYLSALICYLIQUE + CLOPIDOGREL" ;
+                                              :pageThesaurus "4"^^xsd:positiveInteger ;
+                                              rdfs:label "acide acétylsalicylique + clopidogrel"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueMethotrexate
+:InteractionAcideAcetylsalicyliqueMethotrexate rdf:type owl:NamedIndividual ,
+                                                        :InteractionContreIndiquee ,
+                                                        :InteractionPharmacocinetique ;
+                                               :aPourRisque :ToxiciteHematologique ;
+                                               :impliquePrincipeActif :AcideAcetylsalicylique ,
+                                                                      :Methotrexate ;
+                                               :conditionNiveau "CI si méthotrexate > 20 mg/semaine et aspirine à dose antalgique ; PE dans les autres cas." ;
+                                               :conduiteATenir "Avec le méthotrexate utilisé à des doses > 20 mg/semaine : - contre-indication avec l'acide acétylsalicylique utilisé à doses antalgiques, antipyrétiques ou anti-inflammatoires - précaution d'emploi avec des doses antiagrégantes plaquettaires d'acide acétylsalicylique. Contrôle hebdomadaire de l’hémogramme durant les premières semaines de l’association. Surveillance accrue en cas d’altération (même légère) de la fonction rénale, ainsi que chez le sujet âgé. Avec le méthotrexate utilisé à des doses =< 20 mg/semaine : - précaution d'emploi avec l'acide acétylsalicylique utilisé à doses antalgiques, antipyrétiques ou anti-inflammatoires. Contrôle hebdomadaire de l’hémogramme durant les premières semaines de l’association. Surveillance accrue en cas d’altération (même légère) de la fonction rénale, ainsi que chez le sujet âgé." ;
+                                               :effet "Majoration de la toxicité, notamment hématologique, du méthotrexate (diminution de sa clairance rénale par l'acide acétylsalicylique)." ;
+                                               :entreeThesaurus "ACIDE ACETYLSALICYLIQUE + METHOTREXATE" ;
+                                               :pageThesaurus "5"^^xsd:positiveInteger ;
+                                               rdfs:label "acide acétylsalicylique + méthotrexate"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueWarfarine
+:InteractionAcideAcetylsalicyliqueWarfarine rdf:type owl:NamedIndividual ,
+                                                     :InteractionContreIndiquee ,
+                                                     :InteractionPharmacodynamique ;
+                                            :aPourRisque :RisqueHemorragique ;
+                                            :impliquePrincipeActif :AcideAcetylsalicylique ,
+                                                                   :Warfarine ;
+                                            :conditionNiveau "CI aux doses antalgiques avec antécédent d'ulcère ; AD sans antécédent ; APEC aux doses antiagrégantes sans antécédent." ;
+                                            :conduiteATenir "Contre-indication avec : - des doses anti-inflammatoires d'acide acétylsalicylique (>=1g par prise et/ou >=3g par jour) - des doses antalgiques ou antipyrétiques (>=500 mg par prise et/ou <3g par jour) et en cas d’antécédent d’ulcère gastro-duodénal Association déconseillée avec : - des doses antalgiques ou antipyrétiques (>=500 mg par prise et/ou <3g par jour) en l'absence d’antécédent d’ulcère gastro-duodénal - des doses antiagrégantes (de 50 mg à 375 mg par jour) et en cas d’antécédent d’ulcère gastro-duodénal. Nécessité d'un contrôle le cas échéant, en particulier du temps de saignement. A prendre en compte avec : - des doses antiagrégantes (de 50 mg à 375 mg par jour)" ;
+                                            :effet "Majoration du risque hémorragique, notamment en cas d’antécédent d’ulcère gastro-duodénal." ;
+                                            :entreeThesaurus "ACIDE ACETYLSALICYLIQUE + ANTICOAGULANTS ORAUX" ;
+                                            :pageThesaurus "4"^^xsd:positiveInteger ;
+                                            rdfs:label "acide acétylsalicylique + warfarine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAmiodaroneCitalopram
+:InteractionAmiodaroneCitalopram rdf:type owl:NamedIndividual ,
+                                          :InteractionContreIndiquee ,
+                                          :InteractionPharmacodynamique ;
+                                 :aPourRisque :TorsadesDePointes ;
+                                 :impliquePrincipeActif :Amiodarone ,
+                                                        :Citalopram ;
+                                 :conditionNiveau "CI si citalopram ou dompéridone (« contre-indiqués quel que soit le torsadogène ») ; AD sinon (neuroleptiques)." ;
+                                 :conduiteATenir "Contre-indication: - Pour l'érythromycine et la vincamine, seules les formes administrées par voie intraveineuse sont concernées par cette interaction. - Pour la spiramycine, la voie IV et la voie orale sont concernées. - Le citalopram, l'escitalopram, l'hydroxyzine, la dompéridone, la pipéraquinei sont contre-indiqués quel que soit le torsadogène. Association déconseillée: - avec les antiparasitaires (chloroquine, halofantrine, luméfantrine, pentamidine), les neuroleptiques, la méthadone, l'arsénieux et l'hydroxychloroquine. Si l’association ne peut être évitée, contrôle clinique et électrocardiographique régulier." ;
+                                 :effet "Risque majoré de troubles du rythme ventriculaire, notamment de torsades de pointes." ;
+                                 :entreeThesaurus "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + TORSADOGÈNES (SAUF ARSÉNIEUX, ANTIPARASITAIRES, NEUROLEPTIQUES, MÉTHADONE...)" ;
+                                 :pageThesaurus "230"^^xsd:positiveInteger ;
+                                 rdfs:label "amiodarone + citalopram"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAmiodaroneDigoxine
+:InteractionAmiodaroneDigoxine rdf:type owl:NamedIndividual ,
+                                        :InteractionPharmacocinetique ,
+                                        :InteractionPharmacodynamique ,
+                                        :InteractionPrecautionEmploi ;
+                               :aPourRisque :Bradycardie ,
+                                            :Surdosage ;
+                               :impliquePrincipeActif :Amiodarone ,
+                                                      :Digoxine ;
+                               :conduiteATenir "Surveillance clinique, ECG et, s'il y a lieu, contrôle de la digoxinémie et adaptation de la posologie de la digoxine." ;
+                               :effet "Dépression de l'automatisme (bradycardie excessive) et troubles de la conduction auriculo-ventriculaire. De plus, augmentation de la digoxinémie par diminution de la clairance de la digoxine." ;
+                               :entreeThesaurus "AMIODARONE + DIGOXINE" ;
+                               :pageThesaurus "13"^^xsd:positiveInteger ;
+                               rdfs:label "amiodarone + digoxine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAmiodaroneDomperidone
+:InteractionAmiodaroneDomperidone rdf:type owl:NamedIndividual ,
+                                           :InteractionContreIndiquee ,
+                                           :InteractionPharmacodynamique ;
+                                  :aPourRisque :TorsadesDePointes ;
+                                  :impliquePrincipeActif :Amiodarone ,
+                                                         :Domperidone ;
+                                  :conditionNiveau "CI si citalopram ou dompéridone (« contre-indiqués quel que soit le torsadogène ») ; AD sinon (neuroleptiques)." ;
+                                  :conduiteATenir "Contre-indication: - Pour l'érythromycine et la vincamine, seules les formes administrées par voie intraveineuse sont concernées par cette interaction. - Pour la spiramycine, la voie IV et la voie orale sont concernées. - Le citalopram, l'escitalopram, l'hydroxyzine, la dompéridone, la pipéraquinei sont contre-indiqués quel que soit le torsadogène. Association déconseillée: - avec les antiparasitaires (chloroquine, halofantrine, luméfantrine, pentamidine), les neuroleptiques, la méthadone, l'arsénieux et l'hydroxychloroquine. Si l’association ne peut être évitée, contrôle clinique et électrocardiographique régulier." ;
+                                  :effet "Risque majoré de troubles du rythme ventriculaire, notamment de torsades de pointes." ;
+                                  :entreeThesaurus "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + TORSADOGÈNES (SAUF ARSÉNIEUX, ANTIPARASITAIRES, NEUROLEPTIQUES, MÉTHADONE...)" ;
+                                  :pageThesaurus "230"^^xsd:positiveInteger ;
+                                  rdfs:label "amiodarone + dompéridone"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAmiodaroneWarfarine
+:InteractionAmiodaroneWarfarine rdf:type owl:NamedIndividual ,
+                                         :InteractionPrecautionEmploi ;
+                                :aPourRisque :RisqueHemorragique ;
+                                :impliquePrincipeActif :Amiodarone ,
+                                                       :Warfarine ;
+                                :conduiteATenir "Contrôle plus fréquent de l'INR. Adaptation éventuelle de la posologie de l'antivitamine K pendant le traitement par l'amiodarone et jusqu'à 4 semaines après son arrêt." ;
+                                :effet "Augmentation de l'effet de l'antivitamine K et du risque hémorragique." ;
+                                :entreeThesaurus "AMIODARONE + ANTIVITAMINES K" ;
+                                :pageThesaurus "13"^^xsd:positiveInteger ;
+                                rdfs:label "amiodarone + warfarine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionAmoxicillineMethotrexate
+:InteractionAmoxicillineMethotrexate rdf:type owl:NamedIndividual ,
+                                              :InteractionDeconseillee ,
+                                              :InteractionPharmacocinetique ;
+                                     :aPourRisque :ToxiciteHematologique ;
+                                     :impliquePrincipeActif :Amoxicilline ,
+                                                            :Methotrexate ;
+                                     :conduiteATenir "Non précisée dans le thésaurus." ;
+                                     :effet "Augmentation des effets et de la toxicité hématologique du méthotrexate : inhibition de la sécrétion tubulaire rénale du méthotrexate par les pénicillines." ;
+                                     :entreeThesaurus "METHOTREXATE + PÉNICILLINES" ;
+                                     :pageThesaurus "166"^^xsd:positiveInteger ;
+                                     rdfs:label "amoxicilline + méthotrexate"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionBisoprololDigoxine
+:InteractionBisoprololDigoxine rdf:type owl:NamedIndividual ,
+                                        :InteractionAPrendreEnCompte ,
+                                        :InteractionPharmacodynamique ;
+                               :aPourRisque :Bradycardie ;
+                               :impliquePrincipeActif :Bisoprolol ,
+                                                      :Digoxine ;
+                               :conduiteATenir "Non précisée dans le thésaurus." ;
+                               :effet "Troubles de l’automatisme (bradycardie, arrêt sinusal) et troubles de la conduction sino-auriculaire et auriculo-ventriculaire." ;
+                               :entreeThesaurus "BÊTA-BLOQUANTS DANS L'INSUFFISANCE CARDIAQUE + DIGOXINE" ;
+                               :pageThesaurus "41"^^xsd:positiveInteger ;
+                               rdfs:label "bisoprolol + digoxine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionCitalopramDomperidone
+:InteractionCitalopramDomperidone rdf:type owl:NamedIndividual ,
+                                           :InteractionContreIndiquee ,
+                                           :InteractionPharmacodynamique ;
+                                  :aPourRisque :TorsadesDePointes ;
+                                  :impliquePrincipeActif :Citalopram ,
+                                                         :Domperidone ;
+                                  :conditionNiveau "CI si citalopram ou dompéridone (« contre-indiqués quel que soit le torsadogène ») ; AD sinon (neuroleptiques)." ;
+                                  :conduiteATenir "Contre-indication: - Pour l'érythromycine et la vincamine, seules les formes administrées par voie intraveineuse sont concernées par cette interaction. - Pour la spiramycine, la voie IV et la voie orale sont concernées. - Le citalopram, l'escitalopram, l'hydroxyzine, la dompéridone, la pipéraquinei sont contre-indiqués quel que soit le torsadogène. Association déconseillée: - avec les antiparasitaires (chloroquine, halofantrine, luméfantrine, pentamidine), les neuroleptiques, la méthadone, l'arsénieux et l'hydroxychloroquine. Si l’association ne peut être évitée, contrôle clinique et électrocardiographique régulier." ;
+                                  :effet "Risque majoré de troubles du rythme ventriculaire, notamment de torsades de pointes." ;
+                                  :entreeThesaurus "SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + TORSADOGÈNES (SAUF ARSÉNIEUX, ANTIPARASITAIRES, NEUROLEPTIQUES, MÉTHADONE...)" ;
+                                  :pageThesaurus "230"^^xsd:positiveInteger ;
+                                  rdfs:label "citalopram + dompéridone"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionCitalopramHaloperidol
+:InteractionCitalopramHaloperidol rdf:type owl:NamedIndividual ,
+                                           :InteractionContreIndiquee ,
+                                           :InteractionPharmacodynamique ;
+                                  :aPourRisque :TorsadesDePointes ;
+                                  :impliquePrincipeActif :Citalopram ,
+                                                         :Haloperidol ;
+                                  :conditionNiveau "CI avec citalopram ou dompéridone ; AD avec les autres torsadogènes." ;
+                                  :conduiteATenir "Contre-indication : - avec le citalopram, la dompéridone, l'escitalopram, l'hydroxyzine et la pipéraquine. Association déconseillée: - avec les autres médicaments susceptibles de donner des torsades de pointes. Si l’association ne peut être évitée, contrôle clinique et électrocardiographique régulier." ;
+                                  :effet "Risque majoré de troubles du rythme ventriculaire, notamment de torsades de pointes." ;
+                                  :entreeThesaurus "NEUROLEPTIQUES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES" ;
+                                  :pageThesaurus "180"^^xsd:positiveInteger ;
+                                  rdfs:label "citalopram + halopéridol"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionClarithromycineDomperidone
+:InteractionClarithromycineDomperidone rdf:type owl:NamedIndividual ,
+                                                :InteractionContreIndiquee ,
+                                                :InteractionPharmacocinetique ;
+                                       :aPourRisque :Surdosage ;
+                                       :impliquePrincipeActif :Clarithromycine ,
+                                                              :Domperidone ;
+                                       :conduiteATenir "Ne pas associer." ;
+                                       :effet "Augmentation des concentrations plasmatiques de dompéridone par diminution de son métabolisme hépatique par l’inhibiteur." ;
+                                       :entreeThesaurus "DOMPERIDONE + INHIBITEURS PUISSANTS DU CYP3A4" ;
+                                       :pageThesaurus "85"^^xsd:positiveInteger ;
+                                       rdfs:label "clarithromycine + dompéridone"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionClarithromycineSimvastatine
+:InteractionClarithromycineSimvastatine rdf:type owl:NamedIndividual ,
+                                                 :InteractionContreIndiquee ,
+                                                 :InteractionPharmacocinetique ;
+                                        :aPourRisque :Rhabdomyolyse ;
+                                        :impliquePrincipeActif :Clarithromycine ,
+                                                               :Simvastatine ;
+                                        :conduiteATenir "Ne pas associer." ;
+                                        :effet "Risque majoré d'effets indésirables (concentration-dépendants) à type de rhabdomyolyse par diminution du métabolisme de la simvastatine." ;
+                                        :entreeThesaurus "INHIBITEURS PUISSANTS DU CYP3A4 + SIMVASTATINE" ;
+                                        :pageThesaurus "142"^^xsd:positiveInteger ;
+                                        rdfs:label "clarithromycine + simvastatine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionClarithromycineWarfarine
+:InteractionClarithromycineWarfarine rdf:type owl:NamedIndividual ,
+                                              :InteractionPrecautionEmploi ;
+                                     :aPourRisque :RisqueHemorragique ;
+                                     :impliquePrincipeActif :Clarithromycine ,
+                                                            :Warfarine ;
+                                     :conduiteATenir "Contrôle plus fréquent de l'INR. Adaptation éventuelle de la posologie de l'antivitamine K pendant le traitement par le macrolide et après son arrêt." ;
+                                     :effet "Augmentation de l'effet de l'antivitamine K et du risque hémorragique." ;
+                                     :entreeThesaurus "ANTIVITAMINES K + MACROLIDES (SAUF SPIRAMYCINE)" ;
+                                     :pageThesaurus "31"^^xsd:positiveInteger ;
+                                     rdfs:label "clarithromycine + warfarine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionDiazepamMorphine
+:InteractionDiazepamMorphine rdf:type owl:NamedIndividual ,
+                                      :InteractionAPrendreEnCompte ,
+                                      :InteractionPharmacodynamique ;
+                             :aPourRisque :DepressionRespiratoire ;
+                             :impliquePrincipeActif :Diazepam ,
+                                                    :Morphine ;
+                             :conduiteATenir "Non précisée dans le thésaurus." ;
+                             :effet "Risque majoré de sédation et de dépression respiratoire pouvant entraîner coma et décès, notamment chez le sujet âgé. Il convient de limiter autant que possible les doses et la durée de l’association." ;
+                             :entreeThesaurus "BENZODIAZÉPINES ET APPARENTÉS + MORPHINIQUES" ;
+                             :pageThesaurus "39"^^xsd:positiveInteger ;
+                             rdfs:label "diazépam + morphine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionDiclofenacHeparine
+:InteractionDiclofenacHeparine rdf:type owl:NamedIndividual ,
+                                        :InteractionDeconseillee ,
+                                        :InteractionPharmacodynamique ;
+                               :aPourRisque :RisqueHemorragique ;
+                               :impliquePrincipeActif :Diclofenac ,
+                                                      :Heparine ;
+                               :conduiteATenir "Si l'association ne peut être évitée, surveillance clinique étroite." ;
+                               :effet "Augmentation du risque hémorragique (agression de la muqueuse gastroduodénale par les anti-inflammatoires non stéroïdiens)." ;
+                               :entreeThesaurus "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + HÉPARINES (DOSES CURATIVES ET/OU SUJET ÂGÉ)" ;
+                               :pageThesaurus "24"^^xsd:positiveInteger ;
+                               rdfs:label "diclofénac + héparine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionDiclofenacIbuprofene
+:InteractionDiclofenacIbuprofene rdf:type owl:NamedIndividual ,
+                                          :InteractionDeconseillee ,
+                                          :InteractionPharmacodynamique ;
+                                 :aPourRisque :RisqueHemorragique ,
+                                              :UlcerationDigestive ;
+                                 :impliquePrincipeActif :Diclofenac ,
+                                                        :Ibuprofene ;
+                                 :conduiteATenir "Non précisée dans le thésaurus." ;
+                                 :effet "Avec les autres anti-inflammatoires non stéroïdiens : majoration du risque ulcérogène et hémorragique digestif." ;
+                                 :entreeThesaurus "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + AUTRES ANTI-INFLAMMATOIRES NON STÉROÏDIENS" ;
+                                 :pageThesaurus "24"^^xsd:positiveInteger ;
+                                 rdfs:label "diclofénac + ibuprofène"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionDomperidoneFluconazole
+:InteractionDomperidoneFluconazole rdf:type owl:NamedIndividual ,
+                                            :InteractionContreIndiquee ;
+                                   :aPourRisque :TorsadesDePointes ;
+                                   :impliquePrincipeActif :Domperidone ,
+                                                          :Fluconazole ;
+                                   :conduiteATenir "Ne pas associer." ;
+                                   :effet "Risque de troubles du rythme ventriculaire, notamment de torsades de pointes." ;
+                                   :entreeThesaurus "DOMPERIDONE + FLUCONAZOLE" ;
+                                   :pageThesaurus "85"^^xsd:positiveInteger ;
+                                   rdfs:label "dompéridone + fluconazole"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionDomperidoneHaloperidol
+:InteractionDomperidoneHaloperidol rdf:type owl:NamedIndividual ,
+                                            :InteractionContreIndiquee ,
+                                            :InteractionPharmacodynamique ;
+                                   :aPourRisque :TorsadesDePointes ;
+                                   :impliquePrincipeActif :Domperidone ,
+                                                          :Haloperidol ;
+                                   :conditionNiveau "CI avec citalopram ou dompéridone ; AD avec les autres torsadogènes." ;
+                                   :conduiteATenir "Contre-indication : - avec le citalopram, la dompéridone, l'escitalopram, l'hydroxyzine et la pipéraquine. Association déconseillée: - avec les autres médicaments susceptibles de donner des torsades de pointes. Si l’association ne peut être évitée, contrôle clinique et électrocardiographique régulier." ;
+                                   :effet "Risque majoré de troubles du rythme ventriculaire, notamment de torsades de pointes." ;
+                                   :entreeThesaurus "NEUROLEPTIQUES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES + SUBSTANCES SUSCEPTIBLES DE DONNER DES TORSADES DE POINTES" ;
+                                   :pageThesaurus "180"^^xsd:positiveInteger ;
+                                   rdfs:label "dompéridone + halopéridol"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionFluconazoleWarfarine
+:InteractionFluconazoleWarfarine rdf:type owl:NamedIndividual ,
+                                          :InteractionPrecautionEmploi ;
+                                 :aPourRisque :RisqueHemorragique ;
+                                 :impliquePrincipeActif :Fluconazole ,
+                                                        :Warfarine ;
+                                 :conduiteATenir "Contrôle plus fréquent de l'INR. Adaptation éventuelle de la posologie de l'antivitamine K pendant le traitement par le fluconazole et 8 jours après son arrêt." ;
+                                 :effet "Augmentation de l'effet de l'antivitamine K et du risque hémorragique." ;
+                                 :entreeThesaurus "ANTIVITAMINES K + FLUCONAZOLE" ;
+                                 :pageThesaurus "31"^^xsd:positiveInteger ;
+                                 rdfs:label "fluconazole + warfarine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionFurosemideLithium
+:InteractionFurosemideLithium rdf:type owl:NamedIndividual ,
+                                       :InteractionDeconseillee ,
+                                       :InteractionPharmacocinetique ;
+                              :aPourRisque :Surdosage ;
+                              :impliquePrincipeActif :Furosemide ,
+                                                     :Lithium ;
+                              :conduiteATenir "Si l'association ne peut être évitée, surveillance stricte de la lithémie et adaptation de la posologie du lithium." ;
+                              :effet "Augmentation de la lithémie avec signes de surdosage en lithium, comme lors d’un régime désodé (diminution de l’excrétion urinaire du lithium)." ;
+                              :entreeThesaurus "DIURÉTIQUES DE L'ANSE + LITHIUM" ;
+                              :pageThesaurus "82"^^xsd:positiveInteger ;
+                              rdfs:label "furosémide + lithium"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionIbuprofeneLithium
+:InteractionIbuprofeneLithium rdf:type owl:NamedIndividual ,
+                                       :InteractionDeconseillee ,
+                                       :InteractionPharmacocinetique ;
+                              :aPourRisque :Surdosage ;
+                              :impliquePrincipeActif :Ibuprofene ,
+                                                     :Lithium ;
+                              :conduiteATenir "Si l'association ne peut être évitée, surveiller étroitement la lithémie et adapter la posologie du lithium pendant l'association et après l'arrêt de l'anti-inflammatoire non stéroïdien." ;
+                              :effet "Augmentation de la lithémie pouvant atteindre des valeurs toxiques (diminution de l'excrétion rénale du lithium)." ;
+                              :entreeThesaurus "ANTI-INFLAMMATOIRES NON STÉROÏDIENS + LITHIUM" ;
+                              :pageThesaurus "25"^^xsd:positiveInteger ;
+                              rdfs:label "ibuprofène + lithium"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionIbuprofeneWarfarine
+:InteractionIbuprofeneWarfarine rdf:type owl:NamedIndividual ,
+                                         :InteractionDeconseillee ,
+                                         :InteractionPharmacodynamique ;
+                                :aPourRisque :RisqueHemorragique ;
+                                :impliquePrincipeActif :Ibuprofene ,
+                                                       :Warfarine ;
+                                :conduiteATenir "Si l'association ne peut être évitée, surveillance clinique étroite, voire biologique ." ;
+                                :effet "Augmentation du risque hémorragique de l'anticoagulant oral (agression de la muqueuse gastroduodénale par les anti- inflammatoires non stéroïdiens)." ;
+                                :entreeThesaurus "ANTICOAGULANTS ORAUX + ANTI-INFLAMMATOIRES NON STÉROÏDIENS" ;
+                                :pageThesaurus "21"^^xsd:positiveInteger ;
+                                rdfs:label "ibuprofène + warfarine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionLithiumRamipril
+:InteractionLithiumRamipril rdf:type owl:NamedIndividual ,
+                                     :InteractionDeconseillee ,
+                                     :InteractionPharmacocinetique ;
+                            :aPourRisque :Surdosage ;
+                            :impliquePrincipeActif :Lithium ,
+                                                   :Ramipril ;
+                            :conduiteATenir "Si l'usage d'un IEC est indispensable, surveillance stricte de la lithémie et adaptation de la posologie du lithium." ;
+                            :effet "Augmentation de la lithémie pouvant atteindre des valeurs toxiques (diminution de l'excrétion rénale du lithium)." ;
+                            :entreeThesaurus "INHIBITEURS DE L'ENZYME DE CONVERSION + LITHIUM" ;
+                            :pageThesaurus "133"^^xsd:positiveInteger ;
+                            rdfs:label "lithium + ramipril"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionParacetamolWarfarine
+:InteractionParacetamolWarfarine rdf:type owl:NamedIndividual ,
+                                          :InteractionPrecautionEmploi ;
+                                 :aPourRisque :RisqueHemorragique ;
+                                 :impliquePrincipeActif :Paracetamol ,
+                                                        :Warfarine ;
+                                 :conduiteATenir "Contrôle plus fréquent de l’INR. Adaptation éventuelle de la posologie de l’antivitamine K pendant le traitement par le paracétamol et après son arrêt." ;
+                                 :effet "Risque d’augmentation de l’effet de l’antivitamine K et du risque hémorragique en cas de prise de paracétamol aux doses maximales (4 g/j) pendant au moins 4 jours." ;
+                                 :entreeThesaurus "ANTIVITAMINES K + PARACETAMOL" ;
+                                 :pageThesaurus "32"^^xsd:positiveInteger ;
+                                 rdfs:label "paracétamol + warfarine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionRamiprilSpironolactone
+:InteractionRamiprilSpironolactone rdf:type owl:NamedIndividual ,
+                                            :InteractionDeconseillee ,
+                                            :InteractionPharmacodynamique ;
+                                   :aPourRisque :Hyperkaliemie ;
+                                   :impliquePrincipeActif :Ramipril ,
+                                                          :Spironolactone ;
+                                   :conditionNiveau "AD en général ; PE pour la spironolactone de 12,5 à 50 mg/j dans l'insuffisance cardiaque." ;
+                                   :conduiteATenir "Association déconseillée : - si l'association est justifiée, contrôle strict de la kaliémie et de la fonction rénale. Précaution d'emploi : - pour la spironolactone à des doses comprises entre 12,5 mg et 50 mg/jour, et pour l’éplérénone utilisées dans le traitement de l'insuffisance cardiaque, ainsi qu'en cas d'hypokaliémie : contrôle strict de la kaliémie et de la fonction rénale." ;
+                                   :effet "Risque d'hyperkaliémie (potentiellement létale) surtout en cas d'insuffisance rénale (addition des effets hyperkaliémiants)." ;
+                                   :entreeThesaurus "DIURÉTIQUES ÉPARGNEURS DE POTASSIUM (SEULS OU ASSOCIÉS) + INHIBITEURS DE L'ENZYME DE CONVERSION" ;
+                                   :pageThesaurus "83"^^xsd:positiveInteger ;
+                                   rdfs:label "ramipril + spironolactone"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionRamiprilTrinitrine
+:InteractionRamiprilTrinitrine rdf:type owl:NamedIndividual ,
+                                        :InteractionAPrendreEnCompte ,
+                                        :InteractionPharmacodynamique ;
+                               :aPourRisque :Hypotension ;
+                               :impliquePrincipeActif :Ramipril ,
+                                                      :Trinitrine ;
+                               :conduiteATenir "Non précisée dans le thésaurus." ;
+                               :effet "Risque de majoration d’une hypotension, notamment orthostatique." ;
+                               :entreeThesaurus "MÉDICAMENTS À L'ORIGINE D'UNE HYPOTENSION ORTHOSTATIQUE + MÉDICAMENTS ABAISSANT LA PRESSION ARTÉRIELLE" ;
+                               :pageThesaurus "160"^^xsd:positiveInteger ;
+                               rdfs:label "ramipril + trinitrine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionSertralineTramadol
+:InteractionSertralineTramadol rdf:type owl:NamedIndividual ,
+                                        :InteractionAPrendreEnCompte ,
+                                        :InteractionPharmacodynamique ;
+                               :aPourRisque :Convulsions ,
+                                            :SyndromeSerotoninergique ;
+                               :impliquePrincipeActif :Sertraline ,
+                                                      :Tramadol ;
+                               :conduiteATenir "Non précisée dans le thésaurus." ;
+                               :effet "Risque d'apparition de convulsions et/ou d'un syndrome sérotoninergique." ;
+                               :entreeThesaurus "INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE + TRAMADOL" ;
+                               :pageThesaurus "144"^^xsd:positiveInteger ;
+                               rdfs:label "sertraline + tramadol"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionSertralineWarfarine
+:InteractionSertralineWarfarine rdf:type owl:NamedIndividual ,
+                                         :InteractionAPrendreEnCompte ,
+                                         :InteractionPharmacodynamique ;
+                                :aPourRisque :RisqueHemorragique ;
+                                :impliquePrincipeActif :Sertraline ,
+                                                       :Warfarine ;
+                                :conduiteATenir "Non précisée dans le thésaurus." ;
+                                :effet "Augmentation du risque hémorragique." ;
+                                :entreeThesaurus "ANTICOAGULANTS ORAUX + INHIBITEURS SÉLECTIFS DE LA RECAPTURE DE LA SÉROTONINE" ;
+                                :pageThesaurus "21"^^xsd:positiveInteger ;
+                                rdfs:label "sertraline + warfarine"@fr .
+
+
+###  https://w3id.org/ontomim#InteractionSildenafilTrinitrine
+:InteractionSildenafilTrinitrine rdf:type owl:NamedIndividual ,
+                                          :InteractionContreIndiquee ,
+                                          :InteractionPharmacodynamique ;
+                                 :aPourRisque :Hypotension ;
+                                 :impliquePrincipeActif :Sildenafil ,
+                                                        :Trinitrine ;
+                                 :conduiteATenir "Ne pas associer." ;
+                                 :effet "Risque d'hypotension importante (effet synergique) pouvant aggraver l'état d'ischémie myocardique et provoquer notamment un accident coronarien aigu." ;
+                                 :entreeThesaurus "DÉRIVÉS NITRÉS ET APPARENTÉS + INHIBITEURS DE LA PHOSPHODIESTERASE DE TYPE 5" ;
+                                 :pageThesaurus "74"^^xsd:positiveInteger ;
+                                 rdfs:label "sildénafil + trinitrine"@fr .
+
+
+###  https://w3id.org/ontomim#Lasilix
+:Lasilix rdf:type owl:NamedIndividual ,
+                  :Medicament ;
+         :aPourFormeGalenique :ComprimeSecable ;
+         :contientPrincipeActif :Furosemide ;
+         :codeCIS "65606743" ;
+         :dosage "40 mg" ;
+         :nomCommercial "LASILIX 40 mg, comprimé sécable" ;
+         rdfs:label "LASILIX 40 mg, comprimé sécable"@fr ;
+         rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/65606743/extrait> .
+
+
+###  https://w3id.org/ontomim#Lithium
+:Lithium rdf:type owl:NamedIndividual ,
+                  :Thymoregulateur ;
+         :aPourIndication :TroubleBipolaire ;
+         :estContreIndiqueEnCas :Allaitement ,
+                                :InsuffisanceCardiaqueSevere ;
+         :codeATC "N05AN01" ;
+         :nomDCI "lithium" ;
+         rdfs:label "lithium"@fr ;
+         <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q152763> .
+
+
+###  https://w3id.org/ontomim#MaladieThromboembolique
+:MaladieThromboembolique rdf:type owl:NamedIndividual ,
+                                  :Pathologie ;
+                         rdfs:label "maladie thromboembolique"@fr .
+
+
+###  https://w3id.org/ontomim#Metformine
+:Metformine rdf:type owl:NamedIndividual ,
+                     :Antidiabetique ;
+            :aPourIndication :DiabeteDeType2 ;
+            :estContreIndiqueEnCas :InsuffisanceHepatiqueSevere ,
+                                   :InsuffisanceRenaleSevere ,
+                                   :InsuffisanceRespiratoireSevere ;
+            :codeATC "A10BA02" ;
+            :nomDCI "metformine" ;
+            rdfs:label "metformine"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q19484> .
+
+
+###  https://w3id.org/ontomim#Methotrexate
+:Methotrexate rdf:type owl:NamedIndividual ,
+                       :Antimetabolite ,
+                       :Immunosuppresseur ;
+              :aPourIndication :PolyarthriteRhumatoide ;
+              :estContreIndiqueEnCas :Allaitement ,
+                                     :Grossesse ,
+                                     :InsuffisanceHepatiqueSevere ,
+                                     :InsuffisanceRenaleSevere ,
+                                     :InsuffisanceRespiratoireSevere ;
+              :codeATC "L01BA01" ,
+                       "L04AX03" ;
+              :nomDCI "méthotrexate" ;
+              rdfs:label "méthotrexate"@fr ;
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422232> .
+
+
+###  https://w3id.org/ontomim#Metronidazole
+:Metronidazole rdf:type owl:NamedIndividual ,
+                        :AntiprotozoaireNitroImidazole ,
+                        :DeriveImidazole ;
+               :aPourIndication :InfectionBacterienne ,
+                                :InfectionParasitaire ;
+               :codeATC "J01XD01" ,
+                        "P01AB01" ;
+               :nomDCI "métronidazole" ;
+               rdfs:label "métronidazole"@fr ;
+               <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q169569> .
+
+
+###  https://w3id.org/ontomim#MicrogranuleALiberationProlongeeEnGelule
+:MicrogranuleALiberationProlongeeEnGelule rdf:type owl:NamedIndividual ,
+                                                   :FormeGalenique ;
+                                          rdfs:label "microgranule à libération prolongée en gélule"@fr .
+
+
+###  https://w3id.org/ontomim#Morphine
+:Morphine rdf:type owl:NamedIndividual ,
+                   :AnalgesiqueOpioide ;
+          :aPourIndication :Douleur ;
+          :estContreIndiqueEnCas :InsuffisanceHepatiqueSevere ,
+                                 :InsuffisanceRespiratoireSevere ;
+          :codeATC "N02AA01" ;
+          :nomDCI "morphine" ;
+          rdfs:label "morphine"@fr ;
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q81225> .
+
+
+###  https://w3id.org/ontomim#Natispray
+:Natispray rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :SolutionPourPulverisation ;
+           :contientPrincipeActif :Trinitrine ;
+           :codeCIS "60259242" ;
+           :dosage "0,15 mg/dose" ;
+           :nomCommercial "NATISPRAY 0,15 mg/dose, solution pour pulvérisation buccale" ;
+           rdfs:label "NATISPRAY 0,15 mg/dose, solution pour pulvérisation buccale"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/60259242/extrait> .
+
+
+###  https://w3id.org/ontomim#NauseesEtVomissements
+:NauseesEtVomissements rdf:type owl:NamedIndividual ,
+                                :Pathologie ;
+                       rdfs:label "nausées et vomissements"@fr .
+
+
+###  https://w3id.org/ontomim#Novatrex
+:Novatrex rdf:type owl:NamedIndividual ,
+                   :Medicament ;
+          :aPourFormeGalenique :Comprime ;
+          :contientPrincipeActif :Methotrexate ;
+          :codeCIS "67853564" ;
+          :dosage "2,5 mg" ;
+          :nomCommercial "NOVATREX 2,5 mg, comprimé" ;
+          rdfs:label "NOVATREX 2,5 mg, comprimé"@fr ;
+          rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/67853564/extrait> .
+
+
+###  https://w3id.org/ontomim#Oedeme
+:Oedeme rdf:type owl:NamedIndividual ,
+                 :Pathologie ;
+        rdfs:label "œdème"@fr .
+
+
+###  https://w3id.org/ontomim#Paracetamol
+:Paracetamol rdf:type owl:NamedIndividual ,
+                      :AnalgesiqueNonOpioide ;
+             :aPourIndication :Douleur ,
+                              :Fievre ;
+             :estContreIndiqueEnCas :InsuffisanceHepatiqueSevere ;
+             :codeATC "N02BE01" ;
+             :nomDCI "paracétamol" ;
+             rdfs:label "paracétamol"@fr ;
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q57055> .
+
+
+###  https://w3id.org/ontomim#PatientA
+:PatientA rdf:type owl:NamedIndividual ,
+                   :Patient ;
+          :age "72"^^xsd:nonNegativeInteger .
+
+
+###  https://w3id.org/ontomim#PatientB
+:PatientB rdf:type owl:NamedIndividual ,
+                   :Patient ;
+          :aPourEtatClinique :Grossesse ,
+                             :GrossesseAPartirDu6eMois ,
+                             :GrossesseDeuxiemeEtTroisiemeTrimestres ;
+          :age "32"^^xsd:nonNegativeInteger ;
+          rdfs:label "patient B (fictif)"@fr .
+
+
+###  https://w3id.org/ontomim#PatientC
+:PatientC rdf:type owl:NamedIndividual ,
+                   :Patient ;
+          :estAllergiqueA :Amoxicilline ;
+          :age "30"^^xsd:nonNegativeInteger ;
+          rdfs:label "patient C (fictif)"@fr .
+
+
+###  https://w3id.org/ontomim#PatientD
+:PatientD rdf:type owl:NamedIndividual ,
+                   :Patient ;
+          :age "25"^^xsd:nonNegativeInteger ;
+          rdfs:label "patient D (fictif)"@fr .
+
+
+###  https://w3id.org/ontomim#PatientE
+:PatientE rdf:type owl:NamedIndividual ,
+                   :Patient ;
+          :aPourEtatClinique :InsuffisanceRenaleSevere ;
+          :age "68"^^xsd:nonNegativeInteger ;
+          rdfs:label "patient E (fictif)"@fr .
+
+
+###  https://w3id.org/ontomim#PatientF
+:PatientF rdf:type owl:NamedIndividual ,
+                   :Patient ;
+          :age "10"^^xsd:nonNegativeInteger ;
+          rdfs:label "patient F (fictif)"@fr .
+
+
+###  https://w3id.org/ontomim#Plavix
+:Plavix rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :ComprimePellicule ;
+        :contientPrincipeActif :Clopidogrel ;
+        :codeCIS "63564053" ;
+        :dosage "75 mg" ;
+        :nomCommercial "PLAVIX 75 mg, comprimé pelliculé" ;
+        rdfs:label "PLAVIX 75 mg, comprimé pelliculé"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/63564053/extrait> .
+
+
+###  https://w3id.org/ontomim#PolyarthriteRhumatoide
+:PolyarthriteRhumatoide rdf:type owl:NamedIndividual ,
+                                 :Pathologie ;
+                        rdfs:label "polyarthrite rhumatoïde"@fr .
+
+
+###  https://w3id.org/ontomim#PoudrePourSolutionBuvable
+:PoudrePourSolutionBuvable rdf:type owl:NamedIndividual ,
+                                    :FormeGalenique ;
+                           rdfs:label "poudre pour solution buvable"@fr .
+
+
+###  https://w3id.org/ontomim#PoudrePourSuspensionBuvable
+:PoudrePourSuspensionBuvable rdf:type owl:NamedIndividual ,
+                                      :FormeGalenique ;
+                             rdfs:label "poudre pour suspension buvable"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionA
+:PrescriptionA rdf:type owl:NamedIndividual ,
+                        :Prescription ;
+               :comporteMedicament :Advil ,
+                                   :Coumadine ;
+               :concernePatient :PatientA ;
+               :datePrescription "2026-11-20"^^xsd:date .
+
+
+###  https://w3id.org/ontomim#PrescriptionB
+:PrescriptionB rdf:type owl:NamedIndividual ,
+                        :Prescription ;
+               :comporteMedicament :Advil ;
+               :concernePatient :PatientB ;
+               :datePrescription "2026-11-21"^^xsd:date ;
+               rdfs:label "prescription B (fictive)"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionC
+:PrescriptionC rdf:type owl:NamedIndividual ,
+                        :Prescription ;
+               :comporteMedicament :ClamoxylGelule ;
+               :concernePatient :PatientC ;
+               :datePrescription "2026-11-22"^^xsd:date ;
+               rdfs:label "prescription C (fictive)"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionD
+:PrescriptionD rdf:type owl:NamedIndividual ,
+                        :Prescription ;
+               :comporteMedicament :Codoliprane ,
+                                   :Doliprane ;
+               :concernePatient :PatientD ;
+               :datePrescription "2026-11-23"^^xsd:date ;
+               rdfs:label "prescription D (fictive)"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionE
+:PrescriptionE rdf:type owl:NamedIndividual ,
+                        :Prescription ;
+               :comporteMedicament :Glucophage ,
+                                   :Zeclar ,
+                                   :Zocor ;
+               :concernePatient :PatientE ;
+               :datePrescription "2026-11-24"^^xsd:date ;
+               rdfs:label "prescription E (fictive)"@fr .
+
+
+###  https://w3id.org/ontomim#PrescriptionF
+:PrescriptionF rdf:type owl:NamedIndividual ,
+                        :Prescription ;
+               :comporteMedicament :ClamoxylSuspensionBuvable ;
+               :concernePatient :PatientF ;
+               :datePrescription "2026-11-25"^^xsd:date ;
+               rdfs:label "prescription F (fictive)"@fr .
+
+
+###  https://w3id.org/ontomim#Ramipril
+:Ramipril rdf:type owl:NamedIndividual ,
+                   :InhibiteurEnzymeConversion ;
+          :aPourIndication :HypertensionArterielle ;
+          :estContreIndiqueEnCas :GrossesseDeuxiemeEtTroisiemeTrimestres ;
+          :codeATC "C09AA05" ;
+          :nomDCI "ramipril" ;
+          rdfs:label "ramipril"@fr ;
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q412666> .
+
+
+###  https://w3id.org/ontomim#Rhabdomyolyse
+:Rhabdomyolyse rdf:type owl:NamedIndividual ,
+                        :EffetIndesirable ;
+               rdfs:label "rhabdomyolyse"@fr .
+
+
+###  https://w3id.org/ontomim#RisqueHemorragique
+:RisqueHemorragique rdf:type owl:NamedIndividual ,
+                             :EffetIndesirable ;
+                    rdfs:label "risque hémorragique"@fr .
+
+
+###  https://w3id.org/ontomim#Schizophrenie
+:Schizophrenie rdf:type owl:NamedIndividual ,
+                        :Pathologie ;
+               rdfs:label "schizophrénie"@fr .
+
+
+###  https://w3id.org/ontomim#Seropram
+:Seropram rdf:type owl:NamedIndividual ,
+                   :Medicament ;
+          :aPourFormeGalenique :ComprimePelliculeSecable ;
+          :contientPrincipeActif :Citalopram ;
+          :codeCIS "69388669" ;
+          :dosage "20 mg" ;
+          :nomCommercial "SEROPRAM 20 mg, comprimé pelliculé sécable" ;
+          rdfs:label "SEROPRAM 20 mg, comprimé pelliculé sécable"@fr ;
+          rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/69388669/extrait> .
+
+
+###  https://w3id.org/ontomim#Sertraline
+:Sertraline rdf:type owl:NamedIndividual ,
+                     :AntidepresseurISRS ;
+            :aPourIndication :EpisodeDepressifMajeur ;
+            :codeATC "N06AB06" ;
+            :nomDCI "sertraline" ;
+            rdfs:label "sertraline"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q407617> .
+
+
+###  https://w3id.org/ontomim#Sildenafil
+:Sildenafil rdf:type owl:NamedIndividual ,
+                     :InhibiteurPhosphodiesterase5 ;
+            :aPourIndication :TroubleDeLErection ;
+            :codeATC "G04BE03" ;
+            :nomDCI "sildénafil" ;
+            rdfs:label "sildénafil"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q191521> .
+
+
+###  https://w3id.org/ontomim#Simvastatine
+:Simvastatine rdf:type owl:NamedIndividual ,
+                       :Statine ;
+              :aPourIndication :Hypercholesterolemie ;
+              :estContreIndiqueEnCas :Allaitement ,
+                                     :Grossesse ;
+              :codeATC "C10AA01" ;
+              :nomDCI "simvastatine" ;
+              rdfs:label "simvastatine"@fr ;
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q670131> .
+
+
+###  https://w3id.org/ontomim#Skenan
+:Skenan rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :MicrogranuleALiberationProlongeeEnGelule ;
+        :contientPrincipeActif :Morphine ;
+        :codeCIS "61227030" ;
+        :dosage "10 mg" ;
+        :nomCommercial "SKENAN L.P. 10 mg, microgranules à libération prolongée en gélule" ;
+        rdfs:label "SKENAN L.P. 10 mg, microgranules à libération prolongée en gélule"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/61227030/extrait> .
+
+
+###  https://w3id.org/ontomim#SolutionInjectable
+:SolutionInjectable rdf:type owl:NamedIndividual ,
+                             :FormeGalenique ;
+                    rdfs:label "solution injectable"@fr .
+
+
+###  https://w3id.org/ontomim#SolutionPourPulverisation
+:SolutionPourPulverisation rdf:type owl:NamedIndividual ,
+                                    :FormeGalenique ;
+                           rdfs:label "solution pour pulvérisation"@fr .
+
+
+###  https://w3id.org/ontomim#Spironolactone
+:Spironolactone rdf:type owl:NamedIndividual ,
+                         :DiuretiqueEpargneurPotassium ;
+                :aPourIndication :HypertensionArterielle ,
+                                 :InsuffisanceCardiaque ,
+                                 :Oedeme ;
+                :estContreIndiqueEnCas :InsuffisanceRenaleSevere ;
+                :codeATC "C03DA01" ;
+                :nomDCI "spironolactone" ;
+                rdfs:label "spironolactone"@fr ;
+                <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422188> .
+
+
+###  https://w3id.org/ontomim#Surdosage
+:Surdosage rdf:type owl:NamedIndividual ,
+                    :EffetIndesirable ;
+           rdfs:label "surdosage"@fr .
+
+
+###  https://w3id.org/ontomim#SyndromeSerotoninergique
+:SyndromeSerotoninergique rdf:type owl:NamedIndividual ,
+                                   :EffetIndesirable ;
+                          rdfs:label "syndrome sérotoninergique"@fr .
+
+
+###  https://w3id.org/ontomim#Tahor
+:Tahor rdf:type owl:NamedIndividual ,
+                :Medicament ;
+       :aPourFormeGalenique :ComprimePellicule ;
+       :contientPrincipeActif :Atorvastatine ;
+       :codeCIS "67143532" ;
+       :dosage "10 mg" ;
+       :nomCommercial "TAHOR 10 mg, comprimé pelliculé" ;
+       rdfs:label "TAHOR 10 mg, comprimé pelliculé"@fr ;
+       rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/67143532/extrait> .
+
+
+###  https://w3id.org/ontomim#Teralithe
+:Teralithe rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :ComprimeSecable ;
+           :contientPrincipeActif :Lithium ;
+           :codeCIS "62124478" ;
+           :dosage "250 mg" ;
+           :nomCommercial "TERALITHE 250 mg, comprimé sécable" ;
+           rdfs:label "TERALITHE 250 mg, comprimé sécable"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/62124478/extrait> .
+
+
+###  https://w3id.org/ontomim#Topalgic
+:Topalgic rdf:type owl:NamedIndividual ,
+                   :Medicament ;
+          :aPourFormeGalenique :Gelule ;
+          :contientPrincipeActif :Tramadol ;
+          :codeCIS "63435884" ;
+          :dosage "50 mg" ;
+          :nomCommercial "TOPALGIC 50 mg, gélule" ;
+          rdfs:label "TOPALGIC 50 mg, gélule"@fr ;
+          rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/63435884/extrait> .
+
+
+###  https://w3id.org/ontomim#TorsadesDePointes
+:TorsadesDePointes rdf:type owl:NamedIndividual ,
+                            :EffetIndesirable ;
+                   rdfs:label "torsades de pointes"@fr .
+
+
+###  https://w3id.org/ontomim#ToxiciteHematologique
+:ToxiciteHematologique rdf:type owl:NamedIndividual ,
+                                :EffetIndesirable ;
+                       rdfs:label "toxicité hématologique"@fr .
+
+
+###  https://w3id.org/ontomim#Tramadol
+:Tramadol rdf:type owl:NamedIndividual ,
+                   :AnalgesiqueOpioide ;
+          :aPourIndication :Douleur ;
+          :estContreIndiqueEnCas :Grossesse ,
+                                 :InsuffisanceRespiratoireSevere ;
+          :codeATC "N02AX02" ;
+          :nomDCI "tramadol" ;
+          rdfs:label "tramadol"@fr ;
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q407592> .
+
+
+###  https://w3id.org/ontomim#Triatec
+:Triatec rdf:type owl:NamedIndividual ,
+                  :Medicament ;
+         :aPourFormeGalenique :ComprimeSecable ;
+         :contientPrincipeActif :Ramipril ;
+         :codeCIS "63524315" ;
+         :dosage "5 mg" ;
+         :nomCommercial "TRIATEC 5 mg, comprimé sécable" ;
+         rdfs:label "TRIATEC 5 mg, comprimé sécable"@fr ;
+         rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/63524315/extrait> .
+
+
+###  https://w3id.org/ontomim#Triflucan
+:Triflucan rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :Gelule ;
+           :contientPrincipeActif :Fluconazole ;
+           :codeCIS "61173013" ;
+           :dosage "100 mg" ;
+           :nomCommercial "TRIFLUCAN 100 mg, gélule" ;
+           rdfs:label "TRIFLUCAN 100 mg, gélule"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/61173013/extrait> .
+
+
+###  https://w3id.org/ontomim#Trinitrine
+:Trinitrine rdf:type owl:NamedIndividual ,
+                     :DeriveNitre ;
+            :aPourIndication :Angor ;
+            :codeATC "C01DA02" ;
+            :nomDCI "trinitrine" ;
+            rdfs:label "trinitrine"@fr ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q162867> .
+
+
+###  https://w3id.org/ontomim#TroubleBipolaire
+:TroubleBipolaire rdf:type owl:NamedIndividual ,
+                           :Pathologie ;
+                  rdfs:label "trouble bipolaire"@fr .
+
+
+###  https://w3id.org/ontomim#TroubleDeLErection
+:TroubleDeLErection rdf:type owl:NamedIndividual ,
+                             :Pathologie ;
+                    rdfs:label "trouble de l'érection"@fr .
+
+
+###  https://w3id.org/ontomim#TroubleDuRythmeCardiaque
+:TroubleDuRythmeCardiaque rdf:type owl:NamedIndividual ,
+                                   :Pathologie ;
+                          rdfs:label "trouble du rythme cardiaque"@fr .
+
+
+###  https://w3id.org/ontomim#UlcerationDigestive
+:UlcerationDigestive rdf:type owl:NamedIndividual ,
+                              :EffetIndesirable ;
+                     rdfs:label "ulcération digestive"@fr .
+
+
+###  https://w3id.org/ontomim#UlcereGastroduodenalEvolutif
+:UlcereGastroduodenalEvolutif rdf:type owl:NamedIndividual ,
+                                       :Pathologie ;
+                              rdfs:label "ulcère gastroduodénal évolutif"@fr .
+
+
+###  https://w3id.org/ontomim#Valium
+:Valium rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :ComprimeSecable ;
+        :contientPrincipeActif :Diazepam ;
+        :codeCIS "60290800" ;
+        :dosage "10 mg" ;
+        :nomCommercial "VALIUM 10 mg, comprimé sécable" ;
+        rdfs:label "VALIUM 10 mg, comprimé sécable"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/60290800/extrait> .
+
+
+###  https://w3id.org/ontomim#Viagra
+:Viagra rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :ComprimePellicule ;
+        :contientPrincipeActif :Sildenafil ;
+        :codeCIS "63593884" ;
+        :dosage "50 mg" ;
+        :nomCommercial "VIAGRA 50 mg, comprimé pelliculé" ;
+        rdfs:label "VIAGRA 50 mg, comprimé pelliculé"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/63593884/extrait> .
+
+
+###  https://w3id.org/ontomim#Voltarene
+:Voltarene rdf:type owl:NamedIndividual ,
+                    :Medicament ;
+           :aPourFormeGalenique :ComprimeEnrobeGastroResistant ;
+           :contientPrincipeActif :Diclofenac ;
+           :codeCIS "62431527" ;
+           :dosage "50 mg" ;
+           :nomCommercial "VOLTARENE 50 mg, comprimé enrobé gastro-résistant" ;
+           rdfs:label "VOLTARENE 50 mg, comprimé enrobé gastro-résistant"@fr ;
+           rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/62431527/extrait> .
+
+
+###  https://w3id.org/ontomim#Warfarine
+:Warfarine rdf:type owl:NamedIndividual ,
+                    :AntivitamineK ;
+           :aPourIndication :MaladieThromboembolique ;
+           :estContreIndiqueEnCas :Grossesse ,
+                                  :InsuffisanceHepatiqueSevere ;
+           :codeATC "B01AA03" ;
+           :nomDCI "warfarine" ;
+           rdfs:label "warfarine"@fr ;
+           <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q113368879> .
+
+
+###  https://w3id.org/ontomim#Zeclar
+:Zeclar rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :ComprimePellicule ;
+        :contientPrincipeActif :Clarithromycine ;
+        :codeCIS "67997205" ;
+        :dosage "500 mg" ;
+        :nomCommercial "ZECLAR 500 mg, comprimé pelliculé" ;
+        rdfs:label "ZECLAR 500 mg, comprimé pelliculé"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/67997205/extrait> .
+
+
+###  https://w3id.org/ontomim#Zocor
+:Zocor rdf:type owl:NamedIndividual ,
+                :Medicament ;
+       :aPourFormeGalenique :ComprimePellicule ;
+       :contientPrincipeActif :Simvastatine ;
+       :codeCIS "67037301" ;
+       :dosage "20 mg" ;
+       :nomCommercial "ZOCOR 20 mg, comprimé pelliculé" ;
+       rdfs:label "ZOCOR 20 mg, comprimé pelliculé"@fr ;
+       rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/67037301/extrait> .
+
+
+###  https://w3id.org/ontomim#Zoloft
+:Zoloft rdf:type owl:NamedIndividual ,
+                 :Medicament ;
+        :aPourFormeGalenique :Gelule ;
+        :contientPrincipeActif :Sertraline ;
+        :codeCIS "60683198" ;
+        :dosage "50 mg" ;
+        :nomCommercial "ZOLOFT 50 mg, gélule" ;
+        rdfs:label "ZOLOFT 50 mg, gélule"@fr ;
+        rdfs:seeAlso <https://base-donnees-publique.medicaments.gouv.fr/medicament/60683198/extrait> .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AnalgesiqueNonOpioide
+                :AnalgesiqueOpioide
+                :AntidepresseurISRS
+                :Antipsychotique
+                :Benzodiazepine
+                :Thymoregulateur
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Antecedent
+                :EtatPhysiologique
+                :Pathologie
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AntiagregantPlaquettaire
+                :AnticoagulantHeparinique
+                :AntivitamineK
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Antiarythmique
+                :Betabloquant
+                :Cardiotonique
+                :DeriveNitre
+                :Diuretique
+                :InhibiteurEnzymeConversion
+                :Statine
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AntifongiqueAzole
+                :DeriveImidazole
+                :Macrolide
+                :Penicilline
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :EffetIndesirable
+                :EtatClinique
+                :FormeGalenique
+                :Interaction
+                :Medicament
+                :Patient
+                :Prescription
+                :PrincipeActif
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :AcideAcetylsalicylique
+                        :Advil
+                        :Aldactone
+                        :Allaitement
+                        :Amiodarone
+                        :Amoxicilline
+                        :Angor
+                        :AntecedentHemorragieDigestiveSousAINS
+                        :Anxiete
+                        :Aspegic
+                        :Atorvastatine
+                        :Bisoprolol
+                        :Bradycardie
+                        :Calciparine
+                        :Cardensiel
+                        :Citalopram
+                        :ClamoxylGelule
+                        :ClamoxylSuspensionBuvable
+                        :Clarithromycine
+                        :Clopidogrel
+                        :Codeine
+                        :Codoliprane
+                        :Comprime
+                        :ComprimeEnrobe
+                        :ComprimeEnrobeGastroResistant
+                        :ComprimePellicule
+                        :ComprimePelliculeSecable
+                        :ComprimeSecable
+                        :Convulsions
+                        :Cordarone
+                        :Coumadine
+                        :DepressionRespiratoire
+                        :DiabeteDeType2
+                        :Diazepam
+                        :Diclofenac
+                        :Digoxine
+                        :DigoxineNativelle
+                        :Doliprane
+                        :Domperidone
+                        :DomperidoneBiogaran
+                        :Douleur
+                        :EpisodeDepressifMajeur
+                        :EvenementAtherothrombotique
+                        :Fievre
+                        :Flagyl
+                        :Fluconazole
+                        :Furosemide
+                        :Gelule
+                        :Glucophage
+                        :Grossesse
+                        :GrossesseAPartirDu6eMois
+                        :GrossesseDeuxiemeEtTroisiemeTrimestres
+                        :Haldol
+                        :Haloperidol
+                        :Heparine
+                        :Hypercholesterolemie
+                        :Hyperkaliemie
+                        :HypertensionArterielle
+                        :Hypotension
+                        :Ibuprofene
+                        :InfectionBacterienne
+                        :InfectionFongique
+                        :InfectionParasitaire
+                        :InsuffisanceCardiaque
+                        :InsuffisanceCardiaqueSevere
+                        :InsuffisanceHepatiqueSevere
+                        :InsuffisanceRenaleSevere
+                        :InsuffisanceRespiratoireSevere
+                        :InteractionAcideAcetylsalicyliqueClopidogrel
+                        :InteractionAcideAcetylsalicyliqueMethotrexate
+                        :InteractionAcideAcetylsalicyliqueWarfarine
+                        :InteractionAmiodaroneCitalopram
+                        :InteractionAmiodaroneDigoxine
+                        :InteractionAmiodaroneDomperidone
+                        :InteractionAmiodaroneWarfarine
+                        :InteractionAmoxicillineMethotrexate
+                        :InteractionBisoprololDigoxine
+                        :InteractionCitalopramDomperidone
+                        :InteractionCitalopramHaloperidol
+                        :InteractionClarithromycineDomperidone
+                        :InteractionClarithromycineSimvastatine
+                        :InteractionClarithromycineWarfarine
+                        :InteractionDiazepamMorphine
+                        :InteractionDiclofenacHeparine
+                        :InteractionDiclofenacIbuprofene
+                        :InteractionDomperidoneFluconazole
+                        :InteractionDomperidoneHaloperidol
+                        :InteractionFluconazoleWarfarine
+                        :InteractionFurosemideLithium
+                        :InteractionIbuprofeneLithium
+                        :InteractionIbuprofeneWarfarine
+                        :InteractionLithiumRamipril
+                        :InteractionParacetamolWarfarine
+                        :InteractionRamiprilSpironolactone
+                        :InteractionRamiprilTrinitrine
+                        :InteractionSertralineTramadol
+                        :InteractionSertralineWarfarine
+                        :InteractionSildenafilTrinitrine
+                        :Lasilix
+                        :Lithium
+                        :MaladieThromboembolique
+                        :Metformine
+                        :Methotrexate
+                        :Metronidazole
+                        :MicrogranuleALiberationProlongeeEnGelule
+                        :Morphine
+                        :Natispray
+                        :NauseesEtVomissements
+                        :Novatrex
+                        :Oedeme
+                        :Paracetamol
+                        :PatientA
+                        :PatientB
+                        :PatientC
+                        :PatientD
+                        :PatientE
+                        :PatientF
+                        :Plavix
+                        :PolyarthriteRhumatoide
+                        :PoudrePourSolutionBuvable
+                        :PoudrePourSuspensionBuvable
+                        :PrescriptionA
+                        :PrescriptionB
+                        :PrescriptionC
+                        :PrescriptionD
+                        :PrescriptionE
+                        :PrescriptionF
+                        :Ramipril
+                        :Rhabdomyolyse
+                        :RisqueHemorragique
+                        :Schizophrenie
+                        :Seropram
+                        :Sertraline
+                        :Sildenafil
+                        :Simvastatine
+                        :Skenan
+                        :SolutionInjectable
+                        :SolutionPourPulverisation
+                        :Spironolactone
+                        :Surdosage
+                        :SyndromeSerotoninergique
+                        :Tahor
+                        :Teralithe
+                        :Topalgic
+                        :TorsadesDePointes
+                        :ToxiciteHematologique
+                        :Tramadol
+                        :Triatec
+                        :Triflucan
+                        :Trinitrine
+                        :TroubleBipolaire
+                        :TroubleDeLErection
+                        :TroubleDuRythmeCardiaque
+                        :UlcerationDigestive
+                        :UlcereGastroduodenalEvolutif
+                        :Valium
+                        :Viagra
+                        :Voltarene
+                        :Warfarine
+                        :Zeclar
+                        :Zocor
+                        :Zoloft
+                      )
+] .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+<urn:swrl:var#i> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#a> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#b> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#p> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#m1> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#m2> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#pt> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#m> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<urn:swrl:var#e> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Deux principes actifs différents impliqués dans une même interaction interagissent l'un avec l'autre." ;
+   rdfs:label "R5_InteragitAvec" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :impliquePrincipeActif ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :impliquePrincipeActif ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#b>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DifferentIndividualsAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#a> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#b>
+                                                                           ] ;
+                                                                 rdf:rest rdf:nil
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :interagitAvec ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#a> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#b>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Une prescription présente une interaction si deux de ses médicaments apportent deux principes actifs différents qu'une même interaction implique." ;
+   rdfs:label "R1_Interaction" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :comporteMedicament ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m1>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :comporteMedicament ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m2>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :contientPrincipeActif ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#m1> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :contientPrincipeActif ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#m2> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#b>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DifferentIndividualsAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#a> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#b>
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :impliquePrincipeActif ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                                                                            ] ;
+                                                                                                  rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                             rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#propertyPredicate> :impliquePrincipeActif ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#i> ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#b>
+                                                                                                                       ] ;
+                                                                                                             rdf:rest rdf:nil
+                                                                                                           ]
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :presenteInteraction ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#i>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Une prescription présente un doublon si deux médicaments différents apportent le même principe actif." ;
+   rdfs:label "R4_Doublon" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :comporteMedicament ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m1>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :comporteMedicament ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m2>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DifferentIndividualsAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#m1> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m2>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :contientPrincipeActif ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#m1> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :contientPrincipeActif ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#m2> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :presenteDoublon ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Une prescription présente une allergie si l'un de ses médicaments contient un principe actif auquel le patient est allergique." ;
+   rdfs:label "R3_Allergie" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :concernePatient ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#pt>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :estAllergiqueA ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#pt> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :comporteMedicament ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :contientPrincipeActif ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#m> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :presenteAllergie ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Une prescription présente une contre-indication si l'un de ses médicaments contient un principe actif contre-indiqué dans un état clinique du patient." ;
+   rdfs:label "R2_ContreIndication" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :concernePatient ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#pt>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :aPourEtatClinique ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#pt> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#e>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :comporteMedicament ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :contientPrincipeActif ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#m> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#a>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :estContreIndiqueEnCas ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#a> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#e>
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :presenteContreIndication ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <urn:swrl:var#p> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <urn:swrl:var#m>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

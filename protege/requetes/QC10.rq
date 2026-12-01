@@ -1,6 +1,6 @@
 # QC10 : Quels sont tous les conflits de chaque prescription, classés par gravité ?
 # Faits interrogés : déduits (règles R1 à R4)
-PREFIX : <http://www.semanticweb.org/ontomim#>
+PREFIX : <https://w3id.org/ontomim#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
